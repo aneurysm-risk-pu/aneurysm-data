@@ -1,0 +1,344 @@
+{
+ "dane": "dane surowe (data/raw), wszystkie rekordy; rekord liczony raz na nazwę",
+ "liczba_nazw": 69,
+ "liczba_badan_po_scaleniu": 51,
+ "tylko_kor": {
+  "nazwy": {
+   "Albumina w moczu": "11 rek., 2020–2021",
+   "Amylaza w moczu": "2 rek., 2020–2020",
+   "Antystreptolizyna O (ASO)": "15 rek., 2020–2021",
+   "Antystreptolizyny": "10 rek., 2020–2020",
+   "Beta-2-mikroglobulina we krwi": "43 rek., 2020–2020",
+   "Czynnik reumatoidalny w klasie IgM ( metoda turbidymetryczna)": "11 rek., 2020–2020",
+   "Enzymy": "4 rek., 2021–2021",
+   "Erytroblasty": "1 rek., 2021–2021",
+   "Hormony 2": "1 rek., 2021–2021",
+   "Mocznik we krwi ( parametr wyliczany)": "1 rek., 2021–2021",
+   "Przeciwciała przeciwko cytrulinowanym peptydom": "14 rek., 2020–2020",
+   "Przeciwciała przeciwko cytrulinowanym peptydom (anty-CCP)": "27 rek., 2020–2021",
+   "Wydalanie dobowe białka z moczem": "14 rek., 2020–2021",
+   "Wydalanie dobowe sodu z moczem": "2 rek., 2020–2020",
+   "Wydalanie kreatyniny/ na dobę": "1 rek., 2020–2020",
+   "Wydalanie sodu.": "2 rek., 2020–2020"
+  },
+  "badania": {
+   "ASO (krew)": "25 rek., 2020–2021",
+   "Albumina (mocz)": "11 rek., 2020–2021",
+   "Amylaza (mocz)": "2 rek., 2020–2020",
+   "Anty-CCP (krew)": "41 rek., 2020–2021",
+   "Enzymy (bez nazwy) (inne)": "4 rek., 2021–2021",
+   "Erytroblasty (krew)": "1 rek., 2021–2021",
+   "Hormony (bez nazwy) (inne)": "1 rek., 2021–2021",
+   "Mocznik (krew)": "1 rek., 2021–2021",
+   "Wydalanie dobowe białka (mocz)": "14 rek., 2020–2021",
+   "Wydalanie dobowe kreatyniny (mocz)": "1 rek., 2020–2020",
+   "Wydalanie dobowe sodu (mocz)": "4 rek., 2020–2020"
+  }
+ },
+ "tylko_neuro": {
+  "nazwy": {
+   "Azot Mocznika": "636 rek., 2010–2013",
+   "Biochemia": "1 rek., 2017–2017",
+   "Kreatynina": "769 rek., 2010–2013",
+   "Potas": "3 rek., 2010–2012",
+   "Rozmaz mikroskopowy krwi obwodowej": "31 rek., 2012–2016",
+   "Sód": "3 rek., 2010–2012"
+  },
+  "badania": {
+   "Biochemia (bez nazwy) (inne)": "1 rek., 2017–2017",
+   "Rozmaz mikroskopowy (krew)": "31 rek., 2012–2016"
+  }
+ },
+ "warianty_nazw": {
+  "ASO (krew)": {
+   "Antystreptolizyna O (ASO)": {
+    "kor": "15 rek., 2020–2021",
+    "neuro": "-"
+   },
+   "Antystreptolizyny": {
+    "kor": "10 rek., 2020–2020",
+    "neuro": "-"
+   }
+  },
+  "Albumina (krew)": {
+   "Albumina": {
+    "kor": "905 rek., 2020–2021",
+    "neuro": "35 rek., 2020–2021"
+   },
+   "Albumina w surowicy": {
+    "kor": "386 rek., 2019–2020",
+    "neuro": "13 rek., 2017–2020"
+   }
+  },
+  "Anty-CCP (krew)": {
+   "Przeciwciała przeciwko cytrulinowanym peptydom": {
+    "kor": "14 rek., 2020–2020",
+    "neuro": "-"
+   },
+   "Przeciwciała przeciwko cytrulinowanym peptydom (anty-CCP)": {
+    "kor": "27 rek., 2020–2021",
+    "neuro": "-"
+   }
+  },
+  "Azot mocznika (krew)": {
+   "Azot mocznika we krwi": {
+    "kor": "18370 rek., 2019–2021",
+    "neuro": "2908 rek., 2013–2024"
+   },
+   "Azot Mocznika": {
+    "kor": "-",
+    "neuro": "636 rek., 2010–2013"
+   }
+  },
+  "Beta-2-mikroglobulina (krew)": {
+   "Beta-2-mikroglobulina": {
+    "kor": "94 rek., 2020–2021",
+    "neuro": "2 rek., 2021–2021"
+   },
+   "Beta-2-mikroglobulina we krwi": {
+    "kor": "43 rek., 2020–2020",
+    "neuro": "-"
+   }
+  },
+  "Chlorki (krew)": {
+   "Chlorki (Cl)": {
+    "kor": "94 rek., 2020–2021",
+    "neuro": "6 rek., 2020–2021"
+   },
+   "Chlorki we krwi": {
+    "kor": "61 rek., 2020–2020",
+    "neuro": "5 rek., 2018–2020"
+   }
+  },
+  "Czynnik reumatoidalny (krew)": {
+   "Czynnik reumatoidalny (RF)": {
+    "kor": "18 rek., 2020–2021",
+    "neuro": "1 rek., 2021–2021"
+   },
+   "Czynnik reumatoidalny w klasie IgM ( metoda turbidymetryczna)": {
+    "kor": "11 rek., 2020–2020",
+    "neuro": "-"
+   }
+  },
+  "Elektrolity (krew)": {
+   "Elektrolity": {
+    "kor": "23980 rek., 2019–2020",
+    "neuro": "4038 rek., 2010–2020"
+   },
+   "Elektrolity (potas, sód)": {
+    "kor": "39104 rek., 2020–2021",
+    "neuro": "1930 rek., 2020–2024"
+   },
+   "Potas": {
+    "kor": "-",
+    "neuro": "3 rek., 2010–2012"
+   },
+   "Sód": {
+    "kor": "-",
+    "neuro": "3 rek., 2010–2012"
+   }
+  },
+  "Fosfor nieorganiczny (krew)": {
+   "Fosfor nieorganiczny we krwi": {
+    "kor": "1942 rek., 2019–2020",
+    "neuro": "76 rek., 2017–2020"
+   },
+   "Fosforany nieorganiczne": {
+    "kor": "3147 rek., 2020–2021",
+    "neuro": "89 rek., 2020–2021"
+   }
+  },
+  "Kreatynina (krew)": {
+   "Kreatynina we krwi": {
+    "kor": "61641 rek., 2019–2021",
+    "neuro": "4979 rek., 2013–2024"
+   },
+   "Kreatynina": {
+    "kor": "-",
+    "neuro": "769 rek., 2010–2013"
+   }
+  },
+  "Kwas moczowy (krew)": {
+   "Kwas moczowy": {
+    "kor": "1224 rek., 2020–2021",
+    "neuro": "11 rek., 2020–2021"
+   },
+   "Kwas moczowy we krwi": {
+    "kor": "684 rek., 2019–2020",
+    "neuro": "40 rek., 2017–2020"
+   }
+  },
+  "Magnez (krew)": {
+   "Magnez (Mg)": {
+    "kor": "617 rek., 2020–2021",
+    "neuro": "7 rek., 2020–2021"
+   },
+   "Magnez we krwi": {
+    "kor": "369 rek., 2019–2020",
+    "neuro": "19 rek., 2017–2020"
+   }
+  },
+  "Morfologia (krew)": {
+   "Morfologia": {
+    "kor": "71496 rek., 2019–2021",
+    "neuro": "6740 rek., 2010–2024"
+   },
+   "Morfologia z retikulocytami": {
+    "kor": "1968 rek., 2019–2021",
+    "neuro": "86 rek., 2010–2024"
+   }
+  },
+  "Potas (mocz)": {
+   "Potas w moczu": {
+    "kor": "78 rek., 2020–2020",
+    "neuro": "10 rek., 2013–2020"
+   },
+   "Potas (K) w moczu": {
+    "kor": "87 rek., 2020–2021",
+    "neuro": "3 rek., 2023–2023"
+   }
+  },
+  "Sód (mocz)": {
+   "Sód w moczu": {
+    "kor": "106 rek., 2019–2020",
+    "neuro": "14 rek., 2013–2020"
+   },
+   "Sód (Na) w moczu": {
+    "kor": "147 rek., 2020–2021",
+    "neuro": "12 rek., 2020–2024"
+   }
+  },
+  "Wydalanie dobowe sodu (mocz)": {
+   "Wydalanie dobowe sodu z moczem": {
+    "kor": "2 rek., 2020–2020",
+    "neuro": "-"
+   },
+   "Wydalanie sodu.": {
+    "kor": "2 rek., 2020–2020",
+    "neuro": "-"
+   }
+  }
+ },
+ "pokrycie_cech_proc": {
+  "Morfologia (krew)": {
+   "kor": {
+    "z_nazwa": 99.9,
+    "bez_nazwy": 0.0
+   },
+   "neuro": {
+    "z_nazwa": 99.9,
+    "bez_nazwy": 0.0
+   }
+  },
+  "Kreatynina (krew)": {
+   "kor": {
+    "z_nazwa": 99.7,
+    "bez_nazwy": 0.5
+   },
+   "neuro": {
+    "z_nazwa": 99.7,
+    "bez_nazwy": 0.2
+   }
+  },
+  "eGFR wg MDRD (krew)": {
+   "kor": {
+    "z_nazwa": 99.1,
+    "bez_nazwy": 76.4
+   },
+   "neuro": {
+    "z_nazwa": 98.3,
+    "bez_nazwy": 29.8
+   }
+  },
+  "eGFR wg CKD-EPI (krew)": {
+   "kor": {
+    "z_nazwa": 99.1,
+    "bez_nazwy": 76.4
+   },
+   "neuro": {
+    "z_nazwa": 98.3,
+    "bez_nazwy": 29.7
+   }
+  },
+  "Elektrolity (krew)": {
+   "kor": {
+    "z_nazwa": 99.0,
+    "bez_nazwy": 0.0
+   },
+   "neuro": {
+    "z_nazwa": 99.0,
+    "bez_nazwy": 0.1
+   }
+  },
+  "CRP (krew)": {
+   "kor": {
+    "z_nazwa": 99.8,
+    "bez_nazwy": 0.0
+   },
+   "neuro": {
+    "z_nazwa": 99.8,
+    "bez_nazwy": 0.0
+   }
+  },
+  "Glukoza (krew)": {
+   "kor": {
+    "z_nazwa": 100.0,
+    "bez_nazwy": 0.0
+   },
+   "neuro": {
+    "z_nazwa": 100.0,
+    "bez_nazwy": 0.0
+   }
+  },
+  "Czas protrombinowy (krew)": {
+   "kor": {
+    "z_nazwa": 97.8,
+    "bez_nazwy": 7.8
+   },
+   "neuro": {
+    "z_nazwa": 97.7,
+    "bez_nazwy": 1.9
+   }
+  },
+  "Wskaźnik protrombinowy (krew)": {
+   "kor": {
+    "z_nazwa": 97.5,
+    "bez_nazwy": 29.0
+   },
+   "neuro": {
+    "z_nazwa": 97.4,
+    "bez_nazwy": 12.2
+   }
+  },
+  "INR (krew)": {
+   "kor": {
+    "z_nazwa": 97.1,
+    "bez_nazwy": 37.8
+   },
+   "neuro": {
+    "z_nazwa": 97.5,
+    "bez_nazwy": 12.9
+   }
+  },
+  "APTT (krew)": {
+   "kor": {
+    "z_nazwa": 97.7,
+    "bez_nazwy": 1.9
+   },
+   "neuro": {
+    "z_nazwa": 97.4,
+    "bez_nazwy": 1.0
+   }
+  },
+  "Współczynnik APTT (krew)": {
+   "kor": {
+    "z_nazwa": 96.2,
+    "bez_nazwy": 38.6
+   },
+   "neuro": {
+    "z_nazwa": 97.1,
+    "bez_nazwy": 13.6
+   }
+  }
+ }
+}

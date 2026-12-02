@@ -1,0 +1,70 @@
+nazwa,badanie,material,cechy_modelu,uwagi
+Morfologia,Morfologia,krew,"HGB;RBC;HCT;MCV;MCH;MCHC;RDW;PLT;MPV;WBC;NEUT;%NEUT;LYMPH;%LYMPH;MONO;%MONO;EO;%EO;BAZO;%BAZO;IG;%IG;NRBC;%NRBC",
+Morfologia z retikulocytami,Morfologia,krew,"HGB;RBC;HCT;MCV;MCH;MCHC;RDW;PLT;MPV;WBC;NEUT;%NEUT;LYMPH;%LYMPH;MONO;%MONO;EO;%EO;BAZO;%BAZO;IG;%IG;NRBC;%NRBC",morfologia z dodatkowym oznaczeniem retikulocytów
+Rozmaz mikroskopowy krwi obwodowej,Rozmaz mikroskopowy,krew,,ręczny rozmaz; inne badanie niż morfologia z analizatora
+HPC Morfologia (produkt cytaferezy),HPC Morfologia,inne,,badanie produktu cytaferezy; nie krew pacjenta
+Kreatynina we krwi,Kreatynina,krew,KREA,
+Kreatynina,Kreatynina,krew,KREA,nazwa używana w latach 2010–2013
+Kreatynina w moczu,Kreatynina,mocz,,
+Wydalanie kreatyniny/ na dobę,Wydalanie dobowe kreatyniny,mocz,,
+Wskaźnik filtracji kłębuszkowej (wg MDRD),eGFR wg MDRD,krew,eGFR-MDRD,liczone z kreatyniny
+Wskaźnik filtracji kłębuszkowej (wg CKD-EPI),eGFR wg CKD-EPI,krew,eGFRCKD,liczone z kreatyniny; inny wzór niż MDRD
+Azot mocznika we krwi,Azot mocznika,krew,,cecha BUN usunięta regułą 60% (#44)
+Azot Mocznika,Azot mocznika,krew,,nazwa używana w latach 2010–2013
+Mocznik we krwi ( parametr wyliczany),Mocznik,krew,,mocznik wyliczany; inna wielkość niż azot mocznika
+Azot mocznika w moczu,Azot mocznika,mocz,,
+Elektrolity,Elektrolity,krew,Na;K,
+"Elektrolity (potas, sód)",Elektrolity,krew,Na;K,nazwa używana od 2020
+Potas,Elektrolity,krew,K,pojedyncze rekordy NEURO 2010–2012
+Sód,Elektrolity,krew,Na,pojedyncze rekordy NEURO 2010–2012
+Potas w moczu,Potas,mocz,,
+Potas (K) w moczu,Potas,mocz,,
+Sód w moczu,Sód,mocz,,
+Sód (Na) w moczu,Sód,mocz,,
+Wydalanie dobowe sodu z moczem,Wydalanie dobowe sodu,mocz,,
+Wydalanie sodu.,Wydalanie dobowe sodu,mocz,,
+Wydalanie dobowe białka z moczem,Wydalanie dobowe białka,mocz,,
+Wydalanie z moczem,Wydalanie z moczem (bez nazwy składnika),mocz,,nie wiadomo jakiego składnika
+Chlorki (Cl),Chlorki,krew,,
+Chlorki we krwi,Chlorki,krew,,
+Albumina,Albumina,krew,,
+Albumina w surowicy,Albumina,krew,,
+Albumina w moczu,Albumina,mocz,,
+Beta-2-mikroglobulina,Beta-2-mikroglobulina,krew,,
+Beta-2-mikroglobulina we krwi,Beta-2-mikroglobulina,krew,,
+Kwas moczowy,Kwas moczowy,krew,,
+Kwas moczowy we krwi,Kwas moczowy,krew,,
+Magnez (Mg),Magnez,krew,,
+Magnez we krwi,Magnez,krew,,
+Fosfor nieorganiczny we krwi,Fosfor nieorganiczny,krew,,
+Fosforany nieorganiczne,Fosfor nieorganiczny,krew,,
+Antystreptolizyna O (ASO),ASO,krew,,
+Antystreptolizyny,ASO,krew,,
+Czynnik reumatoidalny (RF),Czynnik reumatoidalny,krew,,
+Czynnik reumatoidalny w klasie IgM ( metoda turbidymetryczna),Czynnik reumatoidalny,krew,,
+Przeciwciała przeciwko cytrulinowanym peptydom,Anty-CCP,krew,,
+Przeciwciała przeciwko cytrulinowanym peptydom (anty-CCP),Anty-CCP,krew,,
+Bilirubina całkowita we krwi,Bilirubina całkowita,krew,,
+Bilirubina bezpośrednia,Bilirubina bezpośrednia,krew,,
+Białko C-reaktywne,CRP,krew,CRP,
+Glukoza,Glukoza,krew,GLU,
+Transaminaza alaninowa,ALT,krew,,cecha ALT usunięta regułą 60% (#44)
+Transaminaza asparaginianowa,AST,krew,,cecha AST usunięta regułą 60% (#44)
+Białko całkowite we krwi,Białko całkowite,krew,,
+Wapń całkowity we krwi,Wapń całkowity,krew,,
+Kwasy żółciowe,Kwasy żółciowe,krew,,
+Czas protrombinowy,Czas protrombinowy,krew,PT,ten sam pomiar co INR i wskaźnik protrombinowy; nie scalamy (INR bywa zlecany osobno)
+Wskaźnik protrombinowy,Wskaźnik protrombinowy,krew,WPT,
+INR,INR,krew,INR,
+Czas częściowej tromboplastyny po aktywacji,APTT,krew,APTT,
+Współczynnik APTT,Współczynnik APTT,krew,WAPTT,ten sam pomiar co APTT; nie scalamy
+Koagulologia,Koagulologia (panel),krew,,nazwa zbiorcza panelu krzepnięcia
+Koagulologia- przeciwciała,Koagulologia - przeciwciała,krew,,
+KTV- surowica,KTV,krew,,ocena dializy
+KTV- mocz,KTV,mocz,,ocena dializy
+Astrowirusy - antygen [kał],Astrowirusy,kał,,
+Biochemia,Biochemia (bez nazwy),inne,,nazwa zbiorcza
+Enzymy,Enzymy (bez nazwy),inne,,nazwa zbiorcza
+Hormony 2,Hormony (bez nazwy),inne,,nazwa zbiorcza
+Erytroblasty,Erytroblasty,krew,,osobne zlecenie; w morfologii to cecha NRBC
+Amylaza w moczu,Amylaza,mocz,,

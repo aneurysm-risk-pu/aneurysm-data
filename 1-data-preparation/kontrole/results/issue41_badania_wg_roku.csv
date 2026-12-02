@@ -1,0 +1,90 @@
+badanie_material,grupa,2000,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024
+ALT (krew),kor,0,0,0,0,0,0,0,0,0,0,138,13461,16466,0,0,0
+ALT (krew),neuro,0,58,211,149,176,190,202,231,183,183,218,214,302,219,273,225
+APTT (krew),kor,0,0,0,0,0,0,0,0,0,0,182,16230,19689,0,0,0
+APTT (krew),neuro,1,53,236,199,228,203,219,229,142,174,227,248,334,321,375,297
+ASO (krew),kor,0,0,0,0,0,0,0,0,0,0,0,11,14,0,0,0
+AST (krew),kor,0,0,0,0,0,0,0,0,0,0,106,10843,13206,0,0,0
+AST (krew),neuro,0,56,209,144,160,173,189,217,145,151,173,185,247,183,245,201
+Albumina (krew),kor,0,0,0,0,0,0,0,0,0,0,1,492,798,0,0,0
+Albumina (krew),neuro,0,0,0,0,0,0,0,0,1,2,4,9,32,0,0,0
+Albumina (mocz),kor,0,0,0,0,0,0,0,0,0,0,0,1,10,0,0,0
+Amylaza (mocz),kor,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0
+Anty-CCP (krew),kor,0,0,0,0,0,0,0,0,0,0,0,18,23,0,0,0
+Astrowirusy (kał),kor,0,0,0,0,0,0,0,0,0,0,0,26,39,0,0,0
+Astrowirusy (kał),neuro,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0
+Azot mocznika (krew),kor,0,0,0,0,0,0,0,0,0,0,85,8718,9567,0,0,0
+Azot mocznika (krew),neuro,0,69,293,242,250,266,262,263,139,157,205,207,283,270,364,274
+Azot mocznika (mocz),kor,0,0,0,0,0,0,0,0,0,0,0,76,70,0,0,0
+Azot mocznika (mocz),neuro,0,0,0,0,1,1,0,1,0,0,1,0,0,1,1,0
+Beta-2-mikroglobulina (krew),kor,0,0,0,0,0,0,0,0,0,0,0,53,84,0,0,0
+Beta-2-mikroglobulina (krew),neuro,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0
+Białko całkowite (krew),kor,0,0,0,0,0,0,0,0,0,0,0,60,54,0,0,0
+Białko całkowite (krew),neuro,0,0,0,0,0,0,0,0,1,0,2,2,1,0,0,0
+Bilirubina bezpośrednia (krew),kor,0,0,0,0,0,0,0,0,0,0,0,51,74,0,0,0
+Bilirubina bezpośrednia (krew),neuro,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0
+Bilirubina całkowita (krew),kor,0,0,0,0,0,0,0,0,0,0,54,5194,5661,0,0,0
+Bilirubina całkowita (krew),neuro,0,0,0,0,0,0,0,0,32,21,20,34,55,0,0,0
+Biochemia (bez nazwy) (inne),neuro,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+CRP (krew),kor,0,0,0,0,0,0,0,0,0,0,288,26580,33277,0,0,0
+CRP (krew),neuro,0,46,207,171,141,199,284,270,186,266,292,401,498,453,528,394
+Chlorki (krew),kor,0,0,0,0,0,0,0,0,0,0,0,73,82,0,0,0
+Chlorki (krew),neuro,0,0,0,0,0,0,0,0,0,1,1,4,5,0,0,0
+Czas protrombinowy (krew),kor,0,0,0,0,0,0,0,0,0,0,193,16479,19471,0,0,0
+Czas protrombinowy (krew),neuro,1,50,235,212,242,224,232,245,144,180,242,260,328,325,374,297
+Czynnik reumatoidalny (krew),kor,0,0,0,0,0,0,0,0,0,0,0,12,17,0,0,0
+Czynnik reumatoidalny (krew),neuro,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+Elektrolity (krew),kor,0,0,0,0,0,0,0,0,0,0,302,28342,34404,0,0,0
+Elektrolity (krew),neuro,0,135,481,408,391,403,436,425,288,320,399,443,527,450,490,372
+Enzymy (bez nazwy) (inne),kor,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0
+Erytroblasty (krew),kor,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+Fosfor nieorganiczny (krew),kor,0,0,0,0,0,0,0,0,0,0,19,2350,2719,0,0,0
+Fosfor nieorganiczny (krew),neuro,0,0,0,0,0,0,0,0,8,11,26,39,81,0,0,0
+Glukoza (krew),kor,0,0,0,0,0,0,0,0,0,0,193,16815,19929,0,0,0
+Glukoza (krew),neuro,0,69,281,219,213,230,213,235,195,210,255,274,306,254,257,197
+HPC Morfologia (inne),kor,0,0,0,0,0,0,0,0,0,0,0,5,2,0,0,0
+HPC Morfologia (inne),neuro,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+Hormony (bez nazwy) (inne),kor,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+INR (krew),kor,0,0,0,0,0,0,0,0,0,0,63,8016,9435,0,0,0
+INR (krew),neuro,1,58,242,213,242,224,232,245,94,98,126,123,199,327,374,297
+KTV (krew),kor,0,0,0,0,0,0,0,0,0,0,0,1,13,0,0,0
+KTV (krew),neuro,0,0,0,0,0,0,0,0,0,0,0,0,0,2,4,1
+KTV (mocz),kor,0,0,0,0,0,0,0,0,0,0,0,4,1,0,0,0
+KTV (mocz),neuro,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Koagulologia (panel) (krew),kor,0,0,0,0,0,0,0,0,0,0,10,2042,2203,0,0,0
+Koagulologia (panel) (krew),neuro,0,0,0,0,0,0,0,2,16,23,23,12,34,0,0,0
+Koagulologia - przeciwciała (krew),kor,0,0,0,0,0,0,0,0,0,0,0,3,5,0,0,0
+Koagulologia - przeciwciała (krew),neuro,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+Kreatynina (krew),kor,0,0,0,0,0,0,0,0,0,0,302,27688,33651,0,0,0
+Kreatynina (krew),neuro,0,81,341,302,319,357,378,397,307,342,430,464,580,494,544,411
+Kreatynina (mocz),kor,0,0,0,0,0,0,0,0,0,0,0,158,218,0,0,0
+Kreatynina (mocz),neuro,0,0,0,0,4,6,6,3,1,4,8,5,4,9,5,6
+Kwas moczowy (krew),kor,0,0,0,0,0,0,0,0,0,0,9,800,1099,0,0,0
+Kwas moczowy (krew),neuro,0,0,0,0,0,0,0,0,7,5,16,15,8,0,0,0
+Kwasy żółciowe (krew),kor,0,0,0,0,0,0,0,0,0,0,0,8,7,0,0,0
+Kwasy żółciowe (krew),neuro,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+Magnez (krew),kor,0,0,0,0,0,0,0,0,0,0,2,466,518,0,0,0
+Magnez (krew),neuro,0,0,0,0,0,0,0,0,6,0,8,6,6,0,0,0
+Mocznik (krew),kor,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+Morfologia (krew),kor,0,0,0,0,0,0,0,0,0,0,334,31656,39877,0,0,0
+Morfologia (krew),neuro,0,126,490,417,444,432,476,490,357,407,477,516,617,533,571,428
+Potas (mocz),kor,0,0,0,0,0,0,0,0,0,0,0,87,78,0,0,0
+Potas (mocz),neuro,0,0,0,0,1,0,1,3,0,1,3,1,0,0,3,0
+Rozmaz mikroskopowy (krew),neuro,0,0,0,1,15,4,9,2,0,0,0,0,0,0,0,0
+Sód (mocz),kor,0,0,0,0,0,0,0,0,0,0,1,120,132,0,0,0
+Sód (mocz),neuro,0,0,0,0,2,0,2,4,0,1,4,2,1,0,7,3
+Wapń całkowity (krew),kor,0,0,0,0,0,0,0,0,0,0,9,600,647,0,0,0
+Wapń całkowity (krew),neuro,0,0,0,0,0,0,0,0,11,9,10,8,12,0,0,0
+Wskaźnik protrombinowy (krew),kor,0,0,0,0,0,0,0,0,0,0,92,10689,13887,0,0,0
+Wskaźnik protrombinowy (krew),neuro,1,58,242,213,242,224,232,246,86,89,132,153,212,325,374,297
+Współczynnik APTT (krew),kor,0,0,0,0,0,0,0,0,0,0,33,5669,7174,0,0,0
+Współczynnik APTT (krew),neuro,1,53,236,199,228,203,219,228,71,71,96,100,174,321,375,297
+Wydalanie dobowe białka (mocz),kor,0,0,0,0,0,0,0,0,0,0,0,8,6,0,0,0
+Wydalanie dobowe kreatyniny (mocz),kor,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+Wydalanie dobowe sodu (mocz),kor,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0
+Wydalanie z moczem (bez nazwy składnika) (mocz),kor,0,0,0,0,0,0,0,0,0,0,0,223,402,0,0,0
+Wydalanie z moczem (bez nazwy składnika) (mocz),neuro,0,0,0,0,0,0,0,0,1,0,0,0,6,0,0,0
+eGFR wg CKD-EPI (krew),kor,0,0,0,0,0,0,0,0,0,0,70,8766,11080,0,0,0
+eGFR wg CKD-EPI (krew),neuro,0,0,0,0,0,260,378,394,161,137,156,167,201,500,544,411
+eGFR wg MDRD (krew),kor,0,0,0,0,0,0,0,0,0,0,70,8766,11079,0,0,0
+eGFR wg MDRD (krew),neuro,0,0,0,0,0,273,378,394,161,137,156,167,201,500,544,411

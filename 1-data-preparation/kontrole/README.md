@@ -6,6 +6,7 @@ Kontrole sprawdzają preprocessing Liwii: `1-data-preparation/scripts-lf/final_p
 
 | Zadanie | Skrypt | Wynik |
 |---|---|---|
+| #41 nazwy badań | `issue41_nazwy_badan.py` + słownik `slownik_nazw_badan.csv` | `results/issue41_*.csv`, `results/issue41_nazwy_badan.json` |
 | #43 wartości ujemne i niemożliwe | `issue43_wartosci_niemozliwe.py` | `results/issue43_wartosci_niemozliwe.json` |
 | #44 skąd 38 cech | `issue44_kolumny_60proc.py` | `results/issue44_kolumny_60proc.json` |
 | #45 zmiany w czasie | `issue45_zmiany_w_czasie.py` | `results/issue45_*.json`, `*.csv` |
