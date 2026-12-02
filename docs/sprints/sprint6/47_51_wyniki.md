@@ -1,6 +1,6 @@
 # Zadania #47–#51: wyniki (02.12.2026)
 
-Zadania przejął Łukasz (zapisany jako współwykonawca). Praca jest na gałęzi `sprint6-47-51-lk`, która wychodzi z gałęzi Adriana `26_11_Meredyk4`, bo #47 korzysta z jego funkcji foldów (#38).
+Zadania zrobił Łukasz (zapisany jako współwykonawca). Do weryfikacji: Dominika. Praca jest na gałęzi `sprint6-dm-lk`, która wychodzi z gałęzi Adriana `26_11_Meredyk4`, bo #47 korzysta z jego funkcji foldów (#38).
 
 Wszystkie liczby dotyczą obecnego wejścia `data/processed/aneurysm_sgkf_input.csv` (stary preprocessing) i foldów roboczych 0–3. Fold 4 nie wchodzi do żadnej liczby. Po decyzjach w #53 (nowy preprocessing) wszystko trzeba przeliczyć tymi samymi skryptami.
 
