@@ -1,0 +1,22 @@
+[1] Wczytywanie aneurysm_sgkf_input.csv (wynik części A), 38 cech ...
+    Foldy: results/pacjent_fold.csv (seed=42, warstwy=etykieta+okno+n_rek, odcisk danych 5b822c09ebc03011)
+    Kształt: (78052, 42)   |   label=0: 71,401   label=1: 6,651
+    Kolumny cech: 38
+    Braki w cechach: 399,655 (13.5%)
+
+[2] Foldy po pacjentach [4] + MICE ...
+
+  Fold 4 (1/1) — imputacja MICE ...
+    Rozmiar: train=62,440  test=15,612  (pacjenci test: 8,184)
+    Proporcja label=1 (rekordy): train=8.52%  test=8.52%
+    Wspólne patient_id: 0  (oczekiwane: 0)
+    Imputowane komórki w test: KOR=12.3%  NEURO=25.9%
+    Czas imputacji: 3.0 min
+
+[zapis] foldy -> sgkf/results/foldy_imputowane_final_test, podsumowanie -> przebieg_imputacji_final_test.json
+
+[3] Gotowe. Zwrócono listę `splits` z kluczami:
+    X_train, X_test  — DataFrame, zaimputowane, oryginalna skala
+    y_train, y_test  — Series z labelami
+    groups_train, groups_test — patient_id
+.venv/bin/python 3-sgkf-split/sgkf/aneurysm_sgkf_mice_pipeline.py --zapisz   1571.57s user 6.80s system 883% cpu 2:58.64 total

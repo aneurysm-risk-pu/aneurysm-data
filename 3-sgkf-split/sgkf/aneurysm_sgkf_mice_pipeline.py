@@ -58,7 +58,7 @@ from sklearn.ensemble import ExtraTreesRegressor
 from sklearn.preprocessing import MinMaxScaler
 
 sys.path.insert(0, str(Path(__file__).parent))
-from podzial import (KOL_ETYKIETA, KOL_PACJENT, META_KOLUMNY,  # noqa: E402
+from podzial import (FOLD_TESTOWY, KOL_ETYKIETA, KOL_PACJENT, META_KOLUMNY,  # noqa: E402
                      WYNIKI, KonfiguracjaPodzialu, foldy_do_oceny, indeksy_foldow, kolumny_cech,
                      wczytaj_podzial, wczytaj_rekordy)
 
@@ -159,6 +159,28 @@ def prepare_fold(
 
     # --- Inwersja skalera → oryginalna skala ---
     return scaler.inverse_transform(X_train_imp_scaled), scaler.inverse_transform(X_test_imp_scaled)
+
+
+def sprawdz_uklad_foldu(przydzial: pd.Series, pacjenci_train, pacjenci_test,
+                        fold: int, test_koncowy: bool = False) -> None:
+    """Sprawdza, z których foldów pochodzą pacjenci treningu i oceny jednego układu.
+
+    Układ roboczy (domyślny): ocena na foldzie `fold` z 0–3, trening na pozostałych
+    foldach 0–3; fold 4 nie trafia ani do treningu, ani do oceny, więc imputer go nie widzi.
+    Układ końcowy (--test-koncowy): trening na foldach 0–3, ocena na foldzie 4.
+    """
+    foldy_train = set(przydzial.loc[pd.unique(pacjenci_train)].astype(int))
+    foldy_test = set(przydzial.loc[pd.unique(pacjenci_test)].astype(int))
+    wszystkie = set(przydzial.astype(int))
+    if test_koncowy:
+        oczekiwane_train, oczekiwane_test = wszystkie - {FOLD_TESTOWY}, {FOLD_TESTOWY}
+    else:
+        oczekiwane_train, oczekiwane_test = wszystkie - {FOLD_TESTOWY, fold}, {fold}
+    if foldy_train != oczekiwane_train or foldy_test != oczekiwane_test:
+        raise AssertionError(
+            f"układ foldu {fold}: trening z foldów {sorted(foldy_train)} "
+            f"(oczekiwano {sorted(oczekiwane_train)}), ocena z {sorted(foldy_test)} "
+            f"(oczekiwano {sorted(oczekiwane_test)})")
 
 
 def odcisk_wyniku(X_train_imp: np.ndarray, X_test_imp: np.ndarray) -> str:
@@ -263,6 +285,8 @@ def main(argv=None):
         # Weryfikacja: brak wspólnych pacjentów
         overlap = set(g_train).intersection(set(g_test))
         assert len(overlap) == 0, f"Fold {fold}: pacjenci w obu zbiorach! {overlap}"
+        # Weryfikacja: w układzie roboczym fold 4 nie trafia do imputera (#47)
+        sprawdz_uklad_foldu(przydzial, g_train, g_test, fold, test_koncowy=args.test_koncowy)
         widziani_w_tescie.extend(g_test.unique())
 
         # Imputacja

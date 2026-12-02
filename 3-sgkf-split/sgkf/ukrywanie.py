@@ -140,7 +140,7 @@ def _wczytaj_zapisane_maski(oczekiwane: pd.DataFrame, oczekiwana_meta: dict) -> 
         set(meta_maski.get("foldy", []))
     ):
         raise RuntimeError("lista ukrytych pacjentow nie obejmuje wymaganych foldow roboczych")
-    foldy_porownania = oczekiwana["fold"].unique().tolist()
+    foldy_porownania = oczekiwane["fold"].unique().tolist()
     wybrane = maski[maski["fold"].isin(foldy_porownania)].reset_index(drop=True)
     if not wybrane.equals(oczekiwane):
         raise RuntimeError("lista ukrytych pacjentow rozni sie od odtwarzalnego losowania")

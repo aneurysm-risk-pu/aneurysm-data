@@ -50,6 +50,13 @@
       "n_rek"
     ]
   },
+  "tryb_oceny": "walidacja_foldy_0_3",
+  "foldy_oceny": [
+    0,
+    1,
+    2,
+    3
+  ],
   "mice": {
     "max_iter": 7,
     "n_estimators": 78,
@@ -99,76 +106,63 @@
   "foldy": [
     {
       "fold": 0,
-      "rekordy_train": 62443,
+      "rekordy_train": 46831,
       "rekordy_test": 15609,
       "pacjenci_test": 8185,
       "udzial_poz_rekordy_test": 0.08539944903581267,
-      "imputowane_train_kor": 0.12318875964528389,
-      "imputowane_train_neuro": 0.260555016725718,
+      "imputowane_train_kor": 0.12313870594840157,
+      "imputowane_train_neuro": 0.2610990867338859,
       "imputowane_test_kor": 0.12247091179897067,
       "imputowane_test_neuro": 0.259604374777905,
-      "czas_imputacji_s": 171.1,
-      "odcisk_wyniku": "66f9cb101a659db7"
+      "czas_imputacji_s": 130.8,
+      "odcisk_wyniku": "7ec51a0acf88667b"
     },
     {
       "fold": 1,
-      "rekordy_train": 62442,
+      "rekordy_train": 46830,
       "rekordy_test": 15610,
       "pacjenci_test": 8185,
       "udzial_poz_rekordy_test": 0.08507367072389493,
-      "imputowane_train_kor": 0.1228487893695618,
-      "imputowane_train_neuro": 0.26507114112540414,
+      "imputowane_train_kor": 0.12268538142751655,
+      "imputowane_train_neuro": 0.26711877364334957,
       "imputowane_test_kor": 0.12383088023938855,
       "imputowane_test_neuro": 0.24149889029803423,
-      "czas_imputacji_s": 183.1,
-      "odcisk_wyniku": "c70c54b6327c38f0"
+      "czas_imputacji_s": 129.5,
+      "odcisk_wyniku": "e8de37bbb2e18c55"
     },
     {
       "fold": 2,
-      "rekordy_train": 62442,
+      "rekordy_train": 46830,
       "rekordy_test": 15610,
       "pacjenci_test": 8185,
       "udzial_poz_rekordy_test": 0.08532991672005125,
-      "imputowane_train_kor": 0.12300004514726762,
-      "imputowane_train_neuro": 0.2572901514926628,
+      "imputowane_train_kor": 0.12288707693933136,
+      "imputowane_train_neuro": 0.25674552387486643,
       "imputowane_test_kor": 0.12322601573270618,
       "imputowane_test_neuro": 0.2726410621147463,
-      "czas_imputacji_s": 180.2,
-      "odcisk_wyniku": "6f91139f34f11644"
+      "czas_imputacji_s": 126.6,
+      "odcisk_wyniku": "eccd2c3eef92dd39"
     },
     {
       "fold": 3,
-      "rekordy_train": 62441,
+      "rekordy_train": 46829,
       "rekordy_test": 15611,
       "pacjenci_test": 8185,
       "udzial_poz_rekordy_test": 0.08506822112612901,
-      "imputowane_train_kor": 0.12321675718411193,
-      "imputowane_train_neuro": 0.2581794990952866,
+      "imputowane_train_kor": 0.12317602999936109,
+      "imputowane_train_neuro": 0.2579316435340794,
       "imputowane_test_kor": 0.1223593008987497,
       "imputowane_test_neuro": 0.26912254280279013,
-      "czas_imputacji_s": 181.4,
-      "odcisk_wyniku": "1a7546b8b15a5ae7"
-    },
-    {
-      "fold": 4,
-      "rekordy_train": 62440,
-      "rekordy_test": 15612,
-      "pacjenci_test": 8184,
-      "udzial_poz_rekordy_test": 0.08519087881117089,
-      "imputowane_train_kor": 0.12297180125333906,
-      "imputowane_train_neuro": 0.2607246362476385,
-      "imputowane_test_kor": 0.12333891022192085,
-      "imputowane_test_neuro": 0.2589236248516027,
-      "czas_imputacji_s": 184.7,
-      "odcisk_wyniku": "36b426fecd212f03"
+      "czas_imputacji_s": 127.8,
+      "odcisk_wyniku": "1c08730b3a12b99d"
     }
   ],
-  "czas_laczny_min": 15.0,
+  "czas_laczny_min": 8.6,
   "wersje": {
     "python": "3.9.6",
     "sklearn": "1.6.1",
     "pandas": "2.3.3",
     "numpy": "2.0.2"
   },
-  "utworzono": "2026-10-31T09:27:19"
+  "utworzono": "2026-12-02T11:47:31"
 }
