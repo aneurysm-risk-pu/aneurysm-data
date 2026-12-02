@@ -1,0 +1,77 @@
+{
+  "kolejnosc_blokow_we_wzorcu": [
+    "morfologia",
+    "rozmaz_podstawowy",
+    "rozmaz_rozszerzony",
+    "nerki",
+    "elektrolity",
+    "GLU",
+    "CRP",
+    "koagulologia"
+  ],
+  "regula": "blok wykonany = co najmniej jedna cecha bloku zmierzona w którymkolwiek rekordzie pacjenta",
+  "min_pacjentow_kazdej_grupy_w_grupie_mieszanej": 20,
+  "foldy_0_3": {
+    "pacjenci_KOR": 31281,
+    "pacjenci_NEURO": 1459,
+    "liczba_grup": 84,
+    "liczba_grup_mieszanych": 7,
+    "NEURO_w_grupach_mieszanych": 1181,
+    "udzial_NEURO_w_grupach_mieszanych": 0.8095,
+    "KOR_w_grupach_mieszanych": 25863,
+    "udzial_KOR_w_grupach_mieszanych": 0.8268,
+    "NEURO_w_grupach_bez_KOR": 183
+  },
+  "grupy_mieszane": {
+    "11111111": {
+      "bloki": "morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, elektrolity, GLU, CRP, koagulologia",
+      "KOR": 15598,
+      "NEURO": 736,
+      "mediana_rekordow_KOR": 2.0,
+      "mediana_rekordow_NEURO": 3.0
+    },
+    "11111101": {
+      "bloki": "morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, elektrolity, GLU, koagulologia",
+      "KOR": 605,
+      "NEURO": 177,
+      "mediana_rekordow_KOR": 1.0,
+      "mediana_rekordow_NEURO": 2.0
+    },
+    "11111011": {
+      "bloki": "morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, elektrolity, CRP, koagulologia",
+      "KOR": 3719,
+      "NEURO": 138,
+      "mediana_rekordow_KOR": 1.0,
+      "mediana_rekordow_NEURO": 1.5
+    },
+    "11111110": {
+      "bloki": "morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, elektrolity, GLU, CRP",
+      "KOR": 3750,
+      "NEURO": 46,
+      "mediana_rekordow_KOR": 1.0,
+      "mediana_rekordow_NEURO": 1.0
+    },
+    "11111001": {
+      "bloki": "morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, elektrolity, koagulologia",
+      "KOR": 255,
+      "NEURO": 39,
+      "mediana_rekordow_KOR": 1.0,
+      "mediana_rekordow_NEURO": 1.0
+    },
+    "11111010": {
+      "bloki": "morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, elektrolity, CRP",
+      "KOR": 1851,
+      "NEURO": 24,
+      "mediana_rekordow_KOR": 1.0,
+      "mediana_rekordow_NEURO": 1.0
+    },
+    "11110011": {
+      "bloki": "morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, CRP, koagulologia",
+      "KOR": 85,
+      "NEURO": 21,
+      "mediana_rekordow_KOR": 1.0,
+      "mediana_rekordow_NEURO": 2.0
+    }
+  },
+  "pacjenci_przypisani_wszystkie_foldy": 40924
+}

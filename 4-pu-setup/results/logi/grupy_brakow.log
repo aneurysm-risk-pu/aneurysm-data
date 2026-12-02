@@ -1,0 +1,14 @@
+Kolejność bloków we wzorcu: morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, elektrolity, GLU, CRP, koagulologia
+Foldy 0–3: 31,281 KOR, 1,459 NEURO, 84 grup; mieszanych (>= 20 KOR i >= 20 NEURO): 7
+  NEURO w grupach mieszanych: 1,181 (81.0%); KOR: 25,863 (82.7%); NEURO w grupach bez żadnego KOR: 183
+            KOR  NEURO  udzial_NEURO_w_grupie  mediana_rekordow_KOR  mediana_rekordow_NEURO                                                                                 bloki_wykonane
+grupa                                                                                                                                                                                     
+11111111  15598    736                 0.0451                   2.0                     3.0  morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, elektrolity, GLU, CRP, koagulologia
+11111101    605    177                 0.2263                   1.0                     2.0       morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, elektrolity, GLU, koagulologia
+11111011   3719    138                 0.0358                   1.0                     1.5       morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, elektrolity, CRP, koagulologia
+11111110   3750     46                 0.0121                   1.0                     1.0                morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, elektrolity, GLU, CRP
+11111001    255     39                 0.1327                   1.0                     1.0            morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, elektrolity, koagulologia
+11111010   1851     24                 0.0128                   1.0                     1.0                     morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, elektrolity, CRP
+11110011     85     21                 0.1981                   1.0                     2.0                    morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, CRP, koagulologia
+
+Przypisano 40,924 pacjentów (wszystkie foldy). Zapisano results/grupy_brakow*.

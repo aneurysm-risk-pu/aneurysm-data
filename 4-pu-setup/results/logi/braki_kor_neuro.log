@@ -1,0 +1,47 @@
+Foldy robocze 0–3: 62,440 rekordów, 32,740 pacjentów (KOR 31,281, NEURO 1,459); fold 4 pominięty
+                         blok  braki_KOR_rekordy_pct  braki_NEURO_rekordy_pct  roznica_rekordy_pp  roznica_min_fold_pp  roznica_max_fold_pp  roznica_pacjenci_pp  roznica_wspolne_okno_pp
+cecha                                                                                                                                                                                    
+NRBC       rozmaz_rozszerzony                   2.54                    48.00               45.46                38.04                49.68                30.56                    12.26
+%NRBC      rozmaz_rozszerzony                   2.54                    48.00               45.46                38.05                49.68                30.56                    12.26
+NEUT       rozmaz_rozszerzony                   2.93                    42.98               40.05                33.01                44.74                26.51                    11.87
+%NEUT      rozmaz_rozszerzony                   2.93                    42.98               40.05                33.01                44.74                26.51                    11.87
+CRP                       CRP                  18.60                    48.34               29.74                27.57                30.98                11.65                    29.60
+eGFRCKD                 nerki                  17.17                    42.57               25.40                23.40                26.93                 7.72                     1.97
+eGFR-MDRD               nerki                  17.16                    42.40               25.24                23.18                26.88                 7.46                     1.97
+IG         rozmaz_rozszerzony                   2.93                    27.87               24.94                21.34                26.81                12.60                    11.87
+%IG        rozmaz_rozszerzony                   2.93                    27.87               24.94                21.34                26.81                12.60                    11.87
+PLT                morfologia                   2.54                    12.59               10.06                 8.08                11.63                 0.40                    12.27
+MCH                morfologia                   2.54                    12.22                9.68                 7.70                11.63                 0.20                    12.27
+MCHC               morfologia                   2.54                    12.22                9.68                 7.70                11.63                 0.20                    12.27
+HCT                morfologia                   2.54                    12.22                9.68                 7.70                11.63                 0.20                    12.27
+HGB                morfologia                   2.54                    12.22                9.68                 7.70                11.63                 0.20                    12.27
+MCV                morfologia                   2.54                    12.22                9.68                 7.70                11.63                 0.20                    12.27
+RBC                morfologia                   2.54                    12.22                9.68                 7.70                11.63                 0.20                    12.27
+WBC                morfologia                   2.54                    12.22                9.68                 7.70                11.63                 0.20                    12.27
+RDW                morfologia                   2.62                    12.22                9.60                 7.56                11.56                 0.16                    12.19
+BAZO        rozmaz_podstawowy                   2.91                    12.27                9.36                 7.35                11.32                 0.06                    11.89
+%BAZO       rozmaz_podstawowy                   2.91                    12.27                9.36                 7.35                11.32                 0.06                    11.89
+%EO         rozmaz_podstawowy                   2.92                    12.27                9.35                 7.35                11.31                 0.06                    11.88
+EO          rozmaz_podstawowy                   2.92                    12.27                9.35                 7.35                11.31                 0.06                    11.88
+MONO        rozmaz_podstawowy                   2.94                    12.27                9.33                 7.32                11.29                 0.05                    11.86
+LYMPH       rozmaz_podstawowy                   2.94                    12.27                9.33                 7.33                11.30                 0.05                    11.86
+%LYMPH      rozmaz_podstawowy                   2.94                    12.27                9.33                 7.33                11.30                 0.05                    11.86
+%MONO       rozmaz_podstawowy                   2.94                    12.27                9.33                 7.32                11.29                 0.05                    11.86
+KREA                    nerki                  17.55                    26.84                9.29                 6.94                11.53                -9.58                     3.21
+MPV                morfologia                   3.67                    12.48                8.81                 6.95                10.57                -0.17                    11.31
+Na                elektrolity                  15.40                    22.29                6.89                 5.92                 7.78                -9.50                    10.59
+K                 elektrolity                  15.74                    22.44                6.70                 5.93                 7.65                -9.71                    10.43
+GLU                       GLU                  49.90                    55.31                5.41                 2.73                 7.98               -12.61                     6.96
+PT               koagulologia                  48.35                    53.66                5.31                 4.21                 6.75               -22.71                    17.00
+WPT              koagulologia                  48.37                    53.45                5.08                 3.93                 6.60               -22.95                    16.97
+INR              koagulologia                  49.17                    53.49                4.31                 3.27                 5.78               -23.66                    16.53
+WAPTT            koagulologia                  51.50                    55.63                4.13                 3.62                 4.62               -25.01                    15.65
+APTT             koagulologia                  51.59                    55.69                4.09                 3.65                 4.60               -24.96                    15.55
+
+Zestawy cech i siła skrótu przez braki (AUC KOR vs NEURO z samego wzorca braków):
+  wszystkie_38                 38 cech, braki  14.2%, AUC 0.8143 [0.8204, 0.8, 0.8144, 0.8225]
+  bez_roznicy_ponad_20pp       29 cech, braki  15.4%, AUC 0.6582 [0.6621, 0.6745, 0.6355, 0.6608]
+  wspolny_panel                17 cech, braki   8.3%, AUC 0.6562 [0.6581, 0.6375, 0.6521, 0.6773]
+  morfologia                   12 cech, braki   3.5%, AUC 0.5824 [0.5792, 0.5731, 0.5735, 0.6039]
+
+Zapisano results/braki_kor_neuro.csv i results/braki_kor_neuro.json

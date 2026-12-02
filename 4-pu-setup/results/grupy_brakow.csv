@@ -1,0 +1,85 @@
+grupa,KOR,NEURO,bloki_wykonane,mieszana,udzial_NEURO_w_grupie,mediana_rekordow_KOR,mediana_rekordow_NEURO
+11111111,15598,736,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, elektrolity, GLU, CRP, koagulologia",True,0.0451,2.0,3.0
+11111101,605,177,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, elektrolity, GLU, koagulologia",True,0.2263,1.0,2.0
+11111011,3719,138,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, elektrolity, CRP, koagulologia",True,0.0358,1.0,1.5
+11011111,0,83,"morfologia, rozmaz_podstawowy, nerki, elektrolity, GLU, CRP, koagulologia",False,1.0,,3.0
+11011101,0,55,"morfologia, rozmaz_podstawowy, nerki, elektrolity, GLU, koagulologia",False,1.0,,2.0
+11111110,3750,46,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, elektrolity, GLU, CRP",True,0.0121,1.0,1.0
+11111001,255,39,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, elektrolity, koagulologia",True,0.1327,1.0,1.0
+11111010,1851,24,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, elektrolity, CRP",True,0.0128,1.0,1.0
+11110011,85,21,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, CRP, koagulologia",True,0.1981,1.0,2.0
+11111100,125,12,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, elektrolity, GLU",False,0.0876,1.0,2.5
+11111000,192,10,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, elektrolity",False,0.0495,1.0,2.0
+11100001,91,9,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, koagulologia",False,0.09,1.0,1.0
+11001000,0,7,"morfologia, rozmaz_podstawowy, elektrolity",False,1.0,,2.0
+11101001,29,6,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, elektrolity, koagulologia",False,0.1714,1.0,2.0
+11001101,0,6,"morfologia, rozmaz_podstawowy, elektrolity, GLU, koagulologia",False,1.0,,2.0
+11101010,232,6,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, elektrolity, CRP",False,0.0252,1.0,1.5
+11100000,2601,5,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony",False,0.0019,1.0,1.0
+11011001,0,5,"morfologia, rozmaz_podstawowy, nerki, elektrolity, koagulologia",False,1.0,,2.0
+11110001,16,5,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, koagulologia",False,0.2381,1.0,1.0
+11011011,0,5,"morfologia, rozmaz_podstawowy, nerki, elektrolity, CRP, koagulologia",False,1.0,,2.0
+11110000,57,4,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki",False,0.0656,1.0,1.0
+11101000,117,4,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, elektrolity",False,0.0331,1.0,2.0
+11011100,0,4,"morfologia, rozmaz_podstawowy, nerki, elektrolity, GLU",False,1.0,,1.5
+11100010,1121,4,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, CRP",False,0.0036,1.0,1.5
+00001000,10,3,elektrolity,False,0.2308,1.0,1.0
+11110111,73,3,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, GLU, CRP, koagulologia",False,0.0395,1.0,2.0
+11011010,0,3,"morfologia, rozmaz_podstawowy, nerki, elektrolity, CRP",False,1.0,,1.0
+11011110,0,3,"morfologia, rozmaz_podstawowy, nerki, elektrolity, GLU, CRP",False,1.0,,3.0
+11110101,7,3,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, GLU, koagulologia",False,0.3,1.0,1.0
+11110010,107,3,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, CRP",False,0.0273,1.0,2.0
+11101011,78,3,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, elektrolity, CRP, koagulologia",False,0.037,1.0,2.0
+11000000,0,2,"morfologia, rozmaz_podstawowy",False,1.0,,2.5
+00011000,12,2,"nerki, elektrolity",False,0.1429,1.0,1.5
+11011000,0,2,"morfologia, rozmaz_podstawowy, nerki, elektrolity",False,1.0,,2.5
+11001100,0,2,"morfologia, rozmaz_podstawowy, elektrolity, GLU",False,1.0,,1.5
+11101100,35,2,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, elektrolity, GLU",False,0.0541,1.0,1.0
+11001110,0,2,"morfologia, rozmaz_podstawowy, elektrolity, GLU, CRP",False,1.0,,1.5
+11101111,26,1,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, elektrolity, GLU, CRP, koagulologia",False,0.037,1.0,4.0
+11110110,64,1,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, GLU, CRP",False,0.0154,1.0,1.0
+11100011,59,1,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, CRP, koagulologia",False,0.0167,2.0,2.0
+11100110,11,1,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, GLU, CRP",False,0.0833,1.0,1.0
+11010001,0,1,"morfologia, rozmaz_podstawowy, nerki, koagulologia",False,1.0,,1.0
+11001111,0,1,"morfologia, rozmaz_podstawowy, elektrolity, GLU, CRP, koagulologia",False,1.0,,1.0
+00010000,25,1,nerki,False,0.0385,1.0,1.0
+11001010,0,1,"morfologia, rozmaz_podstawowy, elektrolity, CRP",False,1.0,,2.0
+11001011,0,1,"morfologia, rozmaz_podstawowy, elektrolity, CRP, koagulologia",False,1.0,,3.0
+00000100,9,1,GLU,False,0.1,1.0,1.0
+10111101,2,1,"morfologia, rozmaz_rozszerzony, nerki, elektrolity, GLU, koagulologia",False,0.3333,1.0,1.0
+00010110,1,1,"nerki, GLU, CRP",False,0.5,1.0,2.0
+00001001,1,1,"elektrolity, koagulologia",False,0.5,1.0,1.0
+00010100,2,1,"nerki, GLU",False,0.3333,1.0,4.0
+00010010,4,1,"nerki, CRP",False,0.2,1.0,2.0
+00000001,7,0,koagulologia,False,0.0,1.0,
+00010011,1,0,"nerki, CRP, koagulologia",False,0.0,1.0,
+00010001,1,0,"nerki, koagulologia",False,0.0,4.0,
+11110100,18,0,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, nerki, GLU",False,0.0,1.0,
+00001110,1,0,"elektrolity, GLU, CRP",False,0.0,3.0,
+00001111,1,0,"elektrolity, GLU, CRP, koagulologia",False,0.0,1.0,
+11101101,16,0,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, elektrolity, GLU, koagulologia",False,0.0,1.0,
+00001101,1,0,"elektrolity, GLU, koagulologia",False,0.0,1.0,
+00001100,2,0,"elektrolity, GLU",False,0.0,1.0,
+00001010,4,0,"elektrolity, CRP",False,0.0,1.0,
+00000110,1,0,"GLU, CRP",False,0.0,1.0,
+00000010,14,0,CRP,False,0.0,1.0,
+11101110,63,0,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, elektrolity, GLU, CRP",False,0.0,1.0,
+00011001,1,0,"nerki, elektrolity, koagulologia",False,0.0,1.0,
+00010111,1,0,"nerki, GLU, CRP, koagulologia",False,0.0,1.0,
+00011010,15,0,"nerki, elektrolity, CRP",False,0.0,1.0,
+10111111,33,0,"morfologia, rozmaz_rozszerzony, nerki, elektrolity, GLU, CRP, koagulologia",False,0.0,2.0,
+10111110,9,0,"morfologia, rozmaz_rozszerzony, nerki, elektrolity, GLU, CRP",False,0.0,1.0,
+10111011,11,0,"morfologia, rozmaz_rozszerzony, nerki, elektrolity, CRP, koagulologia",False,0.0,1.0,
+10111010,5,0,"morfologia, rozmaz_rozszerzony, nerki, elektrolity, CRP",False,0.0,1.0,
+10111000,2,0,"morfologia, rozmaz_rozszerzony, nerki, elektrolity",False,0.0,1.0,
+10110110,1,0,"morfologia, rozmaz_rozszerzony, nerki, GLU, CRP",False,0.0,1.0,
+10101010,1,0,"morfologia, rozmaz_rozszerzony, elektrolity, CRP",False,0.0,1.0,
+00011111,21,0,"nerki, elektrolity, GLU, CRP, koagulologia",False,0.0,1.0,
+00011110,15,0,"nerki, elektrolity, GLU, CRP",False,0.0,1.0,
+11100100,22,0,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, GLU",False,0.0,1.0,
+11100101,16,0,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, GLU, koagulologia",False,0.0,1.0,
+00011101,1,0,"nerki, elektrolity, GLU, koagulologia",False,0.0,1.0,
+11100111,4,0,"morfologia, rozmaz_podstawowy, rozmaz_rozszerzony, GLU, CRP, koagulologia",False,0.0,1.0,
+00011100,6,0,"nerki, elektrolity, GLU",False,0.0,1.0,
+00011011,11,0,"nerki, elektrolity, CRP, koagulologia",False,0.0,1.0,
+00000000,6,0,(brak badań),False,0.0,1.0,

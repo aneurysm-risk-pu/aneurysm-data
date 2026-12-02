@@ -1,0 +1,169 @@
+{
+  "wejscie": "data/processed/aneurysm_sgkf_input.csv, foldy 0–3",
+  "prog_pp": 20.0,
+  "cechy_ponad_prog": [
+    "NRBC",
+    "%NRBC",
+    "NEUT",
+    "%NEUT",
+    "CRP",
+    "eGFRCKD",
+    "eGFR-MDRD",
+    "IG",
+    "%IG"
+  ],
+  "zestawy": {
+    "wszystkie_38": {
+      "opis": "pełny zestaw projektu (36 badań + wiek i płeć)",
+      "lab": [
+        "NRBC",
+        "%NRBC",
+        "NEUT",
+        "%NEUT",
+        "CRP",
+        "eGFRCKD",
+        "eGFR-MDRD",
+        "IG",
+        "%IG",
+        "PLT",
+        "MCH",
+        "MCHC",
+        "HCT",
+        "HGB",
+        "MCV",
+        "RBC",
+        "WBC",
+        "RDW",
+        "BAZO",
+        "%BAZO",
+        "%EO",
+        "EO",
+        "MONO",
+        "LYMPH",
+        "%LYMPH",
+        "%MONO",
+        "KREA",
+        "MPV",
+        "Na",
+        "K",
+        "GLU",
+        "PT",
+        "WPT",
+        "INR",
+        "WAPTT",
+        "APTT"
+      ],
+      "liczba_cech": 38,
+      "sredni_odsetek_brakow_pct": 14.22,
+      "skrot_przez_braki": {
+        "auc_srednie": 0.8143,
+        "auc_foldy": [
+          0.8204,
+          0.8,
+          0.8144,
+          0.8225
+        ]
+      }
+    },
+    "bez_roznicy_ponad_20pp": {
+      "opis": "bez cech, których odsetek braków różni się między grupami o ponad 20 pp (rekordy, foldy 0–3): NRBC, %NRBC, NEUT, %NEUT, CRP, eGFRCKD, eGFR-MDRD, IG, %IG",
+      "lab": [
+        "PLT",
+        "MCH",
+        "MCHC",
+        "HCT",
+        "HGB",
+        "MCV",
+        "RBC",
+        "WBC",
+        "RDW",
+        "BAZO",
+        "%BAZO",
+        "%EO",
+        "EO",
+        "MONO",
+        "LYMPH",
+        "%LYMPH",
+        "%MONO",
+        "KREA",
+        "MPV",
+        "Na",
+        "K",
+        "GLU",
+        "PT",
+        "WPT",
+        "INR",
+        "WAPTT",
+        "APTT"
+      ],
+      "liczba_cech": 29,
+      "sredni_odsetek_brakow_pct": 15.43,
+      "skrot_przez_braki": {
+        "auc_srednie": 0.6582,
+        "auc_foldy": [
+          0.6621,
+          0.6745,
+          0.6355,
+          0.6608
+        ]
+      }
+    },
+    "wspolny_panel": {
+      "opis": "morfologia, nerki i elektrolity, czyli badania zlecane rutynowo w obu grupach",
+      "lab": [
+        "eGFRCKD",
+        "eGFR-MDRD",
+        "PLT",
+        "MCH",
+        "MCHC",
+        "HCT",
+        "HGB",
+        "MCV",
+        "RBC",
+        "WBC",
+        "RDW",
+        "KREA",
+        "MPV",
+        "Na",
+        "K"
+      ],
+      "liczba_cech": 17,
+      "sredni_odsetek_brakow_pct": 8.27,
+      "skrot_przez_braki": {
+        "auc_srednie": 0.6562,
+        "auc_foldy": [
+          0.6581,
+          0.6375,
+          0.6521,
+          0.6773
+        ]
+      }
+    },
+    "morfologia": {
+      "opis": "sama morfologia krwi (10 badań) + wiek i płeć",
+      "lab": [
+        "PLT",
+        "MCH",
+        "MCHC",
+        "HCT",
+        "HGB",
+        "MCV",
+        "RBC",
+        "WBC",
+        "RDW",
+        "MPV"
+      ],
+      "liczba_cech": 12,
+      "sredni_odsetek_brakow_pct": 3.48,
+      "skrot_przez_braki": {
+        "auc_srednie": 0.5824,
+        "auc_foldy": [
+          0.5792,
+          0.5731,
+          0.5735,
+          0.6039
+        ]
+      }
+    }
+  }
+}
