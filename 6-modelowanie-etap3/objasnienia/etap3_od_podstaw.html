@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etap 3 od podstaw: co liczymy i co z tego wynika</title>
+<style>
+  :root {
+    --tlo: #fbfaf7; --karta: #ffffff; --tekst: #1f2328; --slaby: #5c6370; --linia: #e4e1da;
+    --akcent: #2f6f9f; --akcent-tlo: #eaf2f8; --zielony: #2e7d4f; --zielony-tlo: #e8f4ec;
+    --pomarancz: #b5651d; --pomarancz-tlo: #fbefe3; --czerwony: #b23b3b; --czerwony-tlo: #f9e9e9;
+    --fiolet: #6b4fa0; --fiolet-tlo: #f0ebf8; --szary-tlo: #f3f1ec; --pasek: #2f6f9f; --pasek-kontrola: #b5651d;
+    --pasek-losowy: #9aa0a6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --tlo: #16181c; --karta: #1e2126; --tekst: #e6e6e6; --slaby: #a0a6b0; --linia: #33373e;
+      --akcent: #7fb4e0; --akcent-tlo: #1d2a36; --zielony: #7cc79a; --zielony-tlo: #1b2b22;
+      --pomarancz: #e3a466; --pomarancz-tlo: #2f2419; --czerwony: #e88d8d; --czerwony-tlo: #2f1d1d;
+      --fiolet: #b9a2e6; --fiolet-tlo: #261f33; --szary-tlo: #24272d; --pasek: #7fb4e0; --pasek-kontrola: #e3a466;
+      --pasek-losowy: #6b7178;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--tlo); color: var(--tekst);
+         font: 16.5px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  .uklad { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px; max-width: 1180px;
+           margin: 0 auto; padding: 32px 24px 80px; }
+  nav { position: sticky; top: 24px; align-self: start; font-size: 14px; }
+  nav .tytul { font-weight: 650; color: var(--slaby); text-transform: uppercase; letter-spacing: .06em;
+               font-size: 12px; margin-bottom: 8px; }
+  nav ol { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  nav li { counter-increment: s; margin: 2px 0; }
+  nav a { display: block; padding: 5px 10px; border-radius: 6px; color: var(--tekst); text-decoration: none; }
+  nav a::before { content: counter(s) ". "; color: var(--slaby); }
+  nav a:hover { background: var(--szary-tlo); }
+  main { min-width: 0; max-width: 900px; }
+  header h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -.01em; }
+  header .pod { color: var(--slaby); margin: 0 0 28px; }
+  h2 { font-size: 25px; margin: 56px 0 12px; padding-top: 8px; letter-spacing: -.005em; }
+  h2 .nr { color: var(--akcent); margin-right: 6px; }
+  h3 { font-size: 19px; margin: 30px 0 8px; }
+  p { margin: 10px 0; }
+  code { font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--szary-tlo);
+         padding: 1px 5px; border-radius: 4px; }
+  a { color: var(--akcent); }
+  .karta { background: var(--karta); border: 1px solid var(--linia); border-radius: 12px; padding: 18px 22px;
+           margin: 16px 0; }
+  .ramka { border-radius: 10px; padding: 14px 18px; margin: 16px 0; border-left: 4px solid; }
+  .ramka p:first-child { margin-top: 0; } .ramka p:last-child { margin-bottom: 0; }
+  .ramka ul { margin: 6px 0; padding-left: 20px; }
+  .skrot { background: var(--akcent-tlo); border-color: var(--akcent); }
+  .przyklad { background: var(--zielony-tlo); border-color: var(--zielony); }
+  .uwaga { background: var(--pomarancz-tlo); border-color: var(--pomarancz); }
+  .wniosek { background: var(--fiolet-tlo); border-color: var(--fiolet); }
+  .etykieta { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .05em;
+              text-transform: uppercase; margin-bottom: 4px; }
+  .skrot .etykieta { color: var(--akcent); } .przyklad .etykieta { color: var(--zielony); }
+  .uwaga .etykieta { color: var(--pomarancz); } .wniosek .etykieta { color: var(--fiolet); }
+  .kroki { counter-reset: k; list-style: none; padding: 0; margin: 14px 0; }
+  .kroki > li { counter-increment: k; position: relative; padding: 2px 0 12px 46px; }
+  .kroki > li::before { content: counter(k); position: absolute; left: 0; top: 0; width: 30px; height: 30px;
+                        border-radius: 50%; background: var(--akcent-tlo); color: var(--akcent); font-weight: 700;
+                        display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .kroki > li b:first-child { display: block; }
+  .dwa { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .dwa .karta { margin: 0; }
+  .karta h3 { margin-top: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; margin: 12px 0; }
+  th, td { padding: 7px 9px; border-bottom: 1px solid var(--linia); text-align: left; vertical-align: top; }
+  th { font-weight: 650; color: var(--slaby); font-size: 13px; border-bottom: 2px solid var(--linia); }
+  td.l, th.l { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.model td { background: var(--akcent-tlo); font-weight: 600; }
+  tr.odn td { color: var(--slaby); }
+  tr.sekcja td { background: var(--szary-tlo); font-weight: 700; font-size: 12.5px; letter-spacing: .04em;
+                 text-transform: uppercase; color: var(--slaby); padding-top: 10px; }
+  .ci { color: var(--slaby); font-size: 12.5px; white-space: nowrap; }
+  td.plus { color: var(--zielony); font-weight: 650; } td.minus { color: var(--czerwony); font-weight: 650; }
+  td.zero { color: var(--slaby); }
+  .auc-wiersz { display: grid; grid-template-columns: 290px 1fr 60px; gap: 10px; align-items: center; margin: 6px 0; font-size: 14.5px; }
+  .auc-wiersz .pasek { height: 14px; }
+  @media (max-width: 900px) { .auc-wiersz { grid-template-columns: 1fr 70px; } .auc-wiersz .pasek { grid-column: 1 / -1; } }
+  .zakres { color: var(--slaby); font-weight: 400; font-size: 12.5px; }
+  .tabela-przewijana { overflow-x: auto; }
+  .tabela-przewijana td:first-child { min-width: 200px; }
+  .pasek { position: relative; height: 10px; background: var(--szary-tlo); border-radius: 5px; min-width: 120px; }
+  .pasek span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--pasek); }
+  .pasek span.k { background: var(--pasek-kontrola); } .pasek span.r { background: var(--pasek-losowy); }
+  .pasek i { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--tekst); opacity: .35; }
+  .legenda { font-size: 13px; color: var(--slaby); }
+  .legenda b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin: 0 4px 0 10px;
+               vertical-align: -1px; }
+  dl.slownik { display: grid; grid-template-columns: 190px 1fr; gap: 6px 18px; margin: 12px 0; }
+  dl.slownik dt { font-weight: 650; } dl.slownik dd { margin: 0; color: var(--tekst); }
+  figure { margin: 18px 0; } figcaption { color: var(--slaby); font-size: 14px; margin-top: 6px; }
+  svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  .w-trakcie { border: 2px dashed var(--linia); border-radius: 12px; padding: 18px 22px; color: var(--slaby); }
+  footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--linia); color: var(--slaby);
+           font-size: 13.5px; }
+  @media (max-width: 900px) {
+    .uklad { grid-template-columns: 1fr; gap: 0; } nav { position: static; margin-bottom: 20px; }
+    .dwa { grid-template-columns: 1fr; } dl.slownik { grid-template-columns: 1fr; } dl.slownik dd { margin-bottom: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="uklad">
+<nav>
+  <div class="tytul">Spis treści</div>
+  <ol>
+    <li><a href="#problem">Jaki problem rozwiązujemy</a></li>
+    <li><a href="#przed">Co dzieje się przed etapem 3</a></li>
+    <li><a href="#przebieg">Jeden przebieg etapu 3</a></li>
+    <li><a href="#miary">Miary: R@5% i AUC</a></li>
+    <li><a href="#kontrole">Kontrole, czyli skróty</a></li>
+    <li><a href="#modele">Co to są nasze modele</a></li>
+    <li><a href="#wyniki">Wyniki pierwszego przebiegu</a></li>
+    <li><a href="#drugi-przebieg">Drugi przebieg: nowe modele</a></li>
+    <li><a href="#colab">Lokalnie czy Colab</a></li>
+    <li><a href="#slownik">Słowniczek</a></li>
+  </ol>
+</nav>
+<main>
+<header>
+  <h1>Etap 3 od podstaw: co liczymy i co z tego wynika</h1>
+  <p class="pod">Modelowanie PU dla tętniaków · pierwszy przebieg z 05.12.2026 · wersja robocza na danych z gałęzi
+    <code>etap2-foldy</code>. Wszystkie liczby są zbiorcze, bez danych pojedynczych pacjentów.</p>
+</header>
+
+<div class="ramka skrot">
+  <span class="etykieta">W skrócie</span>
+  <ul>
+    <li>Mamy pierwszy model: <b>regresję logistyczną</b> na 38 cechach (36 badań krwi, wiek i płeć). Obok niej
+      <b>PU Bagging</b>, czyli średnia z 50 regresji.</li>
+    <li>Sprawdzamy je tak: chowamy 40% znanych chorych wśród pacjentów KOR i patrzymy, ilu z nich model wyciągnie na górę
+      listy. W górnych 5% listy oba modele mają <b>38–39% ukrytych chorych</b>. Losowa lista miałaby ok. 5%.</li>
+    <li>Prosty model, który wie tylko, <i>które</i> badania wykonano (a nie, jakie wyszły wyniki), znajduje
+      jednak <b>51%</b>. Dlatego na razie nie wiemy, czy same wartości badań mówią coś o tętniaku ponad to, jak
+      zbierano dane.</li>
+    <li><b>Drugi przebieg</b> (<a href="#drugi-przebieg">sekcja 8</a>): lepsze modele z wynikami badań znajdują na całej
+      puli 60–74% ukrytych, ale prawie cała przewaga to okres badań i wzorzec braków. Chorzy mają badania z innych lat niż KOR,
+      a wyniki badań niosą ślad lat. W oknie dat, gdzie obie grupy są z tego samego okresu, same wyniki badań są
+      blisko losowania.</li>
+    <li>Pierwszy przebieg liczy się na laptopie w 21 sekund, drugi (17 modeli) w ok. 18 minut. Colab nie jest
+      potrzebny.</li>
+  </ul>
+</div>
+
+<!-- 1 -->
+<h2 id="problem"><span class="nr">1.</span>Jaki problem rozwiązujemy</h2>
+<p>Mamy dwie grupy pacjentów (liczby po etapie 1):</p>
+<div class="dwa">
+  <div class="karta">
+    <h3>NEURO: 1 632 osoby</h3>
+    <p>Pacjenci z <b>potwierdzonym</b> tętniakiem. W języku PU to <b>pozytywni</b> (P, <i>positive</i>).</p>
+  </div>
+  <div class="karta">
+    <h3>KOR: 38 978 osób</h3>
+    <p>Populacja porównawcza. <b>Nikt nie sprawdzał</b>, czy mają tętniaka. Większość pewnie nie ma, ale część
+      może mieć niewykrytego. To <b>nieoznaczeni</b> (U, <i>unlabeled</i>), a nie „zdrowi”.</p>
+  </div>
+</div>
+<p>Takie dane nazywamy <b>PU</b> (<i>positive–unlabeled</i>). Nie mamy ani jednej osoby z potwierdzonym brakiem
+  tętniaka, więc nie da się wprost nauczyć modelu „chory kontra zdrowy”. Da się za to nauczyć model, który
+  <b>porządkuje ludzi</b> od najbardziej do najmniej podobnych do chorych. Taki ranking jest celem etapu 3. W praktyce
+  lekarz mógłby skierować na badanie obrazowe kilka procent osób z góry listy.</p>
+<p>Zostaje pytanie, jak ocenić ranking, skoro nie wiemy, kto w KOR jest chory. Odpowiedź: <b>sami chowamy część
+  znanych chorych</b> wśród KOR i sprawdzamy, czy model ich odnajduje (sekcje 2 i 3).</p>
+
+<!-- 2 -->
+<h2 id="przed"><span class="nr">2.</span>Co dzieje się przed etapem 3</h2>
+<h3>Etap 1: preprocessing (<code>1-preprocessing/</code>)</h3>
+<p>Z surowych plików robi jedną tabelę <code>rekordy.csv</code>. Jeden rekord to jeden tydzień badań jednego pacjenta
+  (średnia wyników z tygodnia).</p>
+<ul>
+  <li>Usuwa 358 osób obecnych w obu grupach, zostawia wiek 18–100 lat i znaną płeć.</li>
+  <li>Przycina historię: najwyżej 3 najnowsze rekordy w KOR i 7 w NEURO (90. percentyl w grupie).</li>
+  <li>Wartości niemożliwe (np. ujemne albo potas powyżej 15 mmol/l) zamienia na brak.</li>
+  <li>Usuwa badania, których brakuje w ponad 60% rekordów (ALT, AST, BUN, P-LCR), i rekordy z ponad 60% braków.</li>
+</ul>
+<p><b>Wynik:</b> 64 538 rekordów, 40 610 pacjentów, 38 cech (36 badań, wiek i płeć). Braki zostają brakami.</p>
+
+<h3>Etap 2: foldy, listy ukrytych, imputacja (<code>2-foldy/</code>)</h3>
+<ol class="kroki">
+  <li><b>Foldy.</b> Pacjentów dzielimy na 5 równych części (foldów) po 8 122 osoby, w każdej ok. 326 chorych.
+    Pacjent trafia do jednego foldu w całości, ze wszystkimi rekordami. Podział wyrównuje udział chorych, okres badań
+    i liczbę rekordów.</li>
+  <li><b>Fold 4 to sejf.</b> Jest odłożony do końcowego testu i nikt na niego nie patrzy. Wszystko poniżej dzieje się na
+    foldach 0–3: 32 488 pacjentów, w tym 1 305 chorych.</li>
+  <li><b>Listy ukrytych chorych.</b> W każdym foldzie losujemy 40% chorych (130–131 osób) i zapisujemy ich na stałe.
+    Robimy to dla 5 ziaren losowania (0–4), żeby wynik nie zależał od jednego losowania. Każdy model jest
+    oceniany na tych samych ukrytych.</li>
+  <li><b>Grupy braków.</b> 36 badań tworzy 8 bloków zlecanych razem. Pacjentów grupujemy według tego, które bloki
+    mieli wykonane. Grupy służą do oceny „w obrębie tego samego zestawu badań”.</li>
+  <li><b>Imputacja MICE.</b> Brakujące wartości badań uzupełnia model, który uczy się wyłącznie na części treningowej.
+    Dzięki temu nic z części oceny nie przecieka do treningu.</li>
+</ol>
+
+<!-- 3 -->
+<h2 id="przebieg"><span class="nr">3.</span>Jeden przebieg etapu 3</h2>
+<figure class="karta">
+<svg viewBox="0 0 780 400" width="100%" role="img" aria-label="Schemat jednego przebiegu: trening na trzech foldach, ocena na czwartym, ranking puli i górne 5%">
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--slaby)"/></marker>
+  </defs>
+  <!-- trening -->
+  <rect x="10" y="10" width="300" height="250" rx="12" fill="var(--szary-tlo)" stroke="var(--linia)"/>
+  <text x="26" y="36" font-size="14" font-weight="700" fill="var(--tekst)">TRENING: foldy 1, 2, 3</text>
+  <text x="26" y="55" font-size="12.5" fill="var(--slaby)">24 366 pacjentów</text>
+  <rect x="26" y="70" width="200" height="44" rx="8" fill="var(--karta)" stroke="var(--linia)"/>
+  <text x="38" y="90" font-size="13.5" font-weight="600" fill="var(--tekst)">KOR</text>
+  <text x="38" y="106" font-size="12" fill="var(--slaby)">23 388 osób</text>
+  <rect x="26" y="124" width="200" height="44" rx="8" fill="var(--zielony-tlo)" stroke="var(--zielony)"/>
+  <text x="38" y="144" font-size="13.5" font-weight="600" fill="var(--tekst)">widoczni chorzy</text>
+  <text x="38" y="160" font-size="12" fill="var(--slaby)">587 osób (60% chorych)</text>
+  <rect x="26" y="178" width="200" height="44" rx="8" fill="var(--pomarancz-tlo)" stroke="var(--pomarancz)" stroke-dasharray="5 3"/>
+  <text x="38" y="198" font-size="13.5" font-weight="600" fill="var(--tekst)">ukryci chorzy</text>
+  <text x="38" y="214" font-size="12" fill="var(--slaby)">391 osób (40% chorych)</text>
+  <text x="26" y="246" font-size="12" fill="var(--slaby)">model nie wie, że ukryci są chorzy</text>
+  <circle cx="268" cy="92" r="17" fill="var(--karta)" stroke="var(--linia)"/><text x="268" y="97" font-size="15" font-weight="700" text-anchor="middle" fill="var(--tekst)">0</text>
+  <circle cx="268" cy="146" r="17" fill="var(--zielony-tlo)" stroke="var(--zielony)"/><text x="268" y="151" font-size="15" font-weight="700" text-anchor="middle" fill="var(--zielony)">1</text>
+  <circle cx="268" cy="200" r="17" fill="var(--karta)" stroke="var(--linia)"/><text x="268" y="205" font-size="15" font-weight="700" text-anchor="middle" fill="var(--tekst)">0</text>
+  <line x1="228" y1="92" x2="249" y2="92" stroke="var(--slaby)" marker-end="url(#g)"/>
+  <line x1="228" y1="146" x2="249" y2="146" stroke="var(--slaby)" marker-end="url(#g)"/>
+  <line x1="228" y1="200" x2="249" y2="200" stroke="var(--slaby)" marker-end="url(#g)"/>
+  <!-- model -->
+  <rect x="326" y="98" width="138" height="94" rx="12" fill="var(--akcent-tlo)" stroke="var(--akcent)"/>
+  <text x="395" y="127" font-size="14.5" font-weight="700" text-anchor="middle" fill="var(--akcent)">MODEL</text>
+  <text x="395" y="147" font-size="12" text-anchor="middle" fill="var(--tekst)">uczy się „1” kontra „0”,</text>
+  <text x="395" y="164" font-size="12" text-anchor="middle" fill="var(--tekst)">potem daje wynik</text>
+  <text x="395" y="180" font-size="12" text-anchor="middle" fill="var(--tekst)">każdemu z puli</text>
+  <line x1="310" y1="145" x2="322" y2="145" stroke="var(--slaby)" marker-end="url(#g)"/>
+  <!-- ocena -->
+  <rect x="480" y="10" width="290" height="250" rx="12" fill="var(--szary-tlo)" stroke="var(--linia)"/>
+  <text x="496" y="36" font-size="14" font-weight="700" fill="var(--tekst)">OCENA: fold 0</text>
+  <text x="496" y="55" font-size="12.5" fill="var(--slaby)">8 122 pacjentów</text>
+  <rect x="496" y="70" width="258" height="104" rx="9" fill="none" stroke="var(--akcent)" stroke-width="1.5"/>
+  <text x="506" y="166" font-size="12" font-weight="600" fill="var(--akcent)">pula oceny: 7 926 osób</text>
+  <rect x="506" y="80" width="112" height="62" rx="8" fill="var(--karta)" stroke="var(--linia)"/>
+  <text x="518" y="104" font-size="13.5" font-weight="600" fill="var(--tekst)">KOR</text>
+  <text x="518" y="122" font-size="12" fill="var(--slaby)">7 795 osób</text>
+  <rect x="628" y="80" width="116" height="62" rx="8" fill="var(--pomarancz-tlo)" stroke="var(--pomarancz)" stroke-dasharray="5 3"/>
+  <text x="640" y="104" font-size="13.5" font-weight="600" fill="var(--tekst)">ukryci chorzy</text>
+  <text x="640" y="122" font-size="12" fill="var(--slaby)">131 osób</text>
+  <rect x="496" y="190" width="258" height="50" rx="8" fill="var(--zielony-tlo)" stroke="var(--zielony)" opacity=".75"/>
+  <text x="508" y="211" font-size="13.5" font-weight="600" fill="var(--tekst)">widoczni chorzy: 196 osób</text>
+  <text x="508" y="229" font-size="12" fill="var(--slaby)">poza pulą, ich etykieta jest znana</text>
+  <line x1="464" y1="145" x2="492" y2="145" stroke="var(--slaby)" marker-end="url(#g)"/>
+  <!-- ranking -->
+  <text x="10" y="300" font-size="14" font-weight="700" fill="var(--tekst)">RANKING PULI: od najwyższego wyniku</text>
+  <rect x="10" y="312" width="760" height="30" rx="6" fill="var(--szary-tlo)" stroke="var(--linia)"/>
+  <rect x="10" y="312" width="38" height="30" rx="6" fill="var(--akcent)"/>
+  <text x="58" y="332" font-size="12.5" fill="var(--slaby)">pozostałe 7 529 miejsc</text>
+  <line x1="29" y1="346" x2="29" y2="362" stroke="var(--akcent)"/>
+  <text x="10" y="380" font-size="13" fill="var(--tekst)"><tspan font-weight="700">górne 5% = 397 miejsc.</tspan> Regresja umieściła tu 56 ze 131 ukrytych, czyli <tspan font-weight="700" fill="var(--akcent)">R@5% = 43%</tspan>. Losowo byłoby ok. 7 (5%).</text>
+</svg>
+<figcaption>Przykład z liczbami z układu „ocena na foldzie 0”, ziarno 0, regresja logistyczna.</figcaption>
+</figure>
+<p>W jednym zdaniu: <b>model uczy się odróżniać widocznych chorych od reszty, a my sprawdzamy, czy chorych, których
+  przed nim schowaliśmy, wyciąga na górę listy.</b></p>
+<ol class="kroki">
+  <li><b>Układ.</b> Trzy foldy robocze to trening, czwarty to ocena. Każdy z foldów 0–3 jest raz oceną, więc są 4 układy.</li>
+  <li><b>Profil pacjenta.</b> Pacjent ma od 1 do 7 rekordów, a model potrzebuje jednego wiersza na osobę. Bierzemy
+    medianę każdej cechy z rekordów pacjenta, po imputacji.</li>
+  <li><b>Etykieta treningu.</b> Widoczni chorzy dostają 1, wszyscy pozostali 0: KOR i ukryci chorzy. Dla modelu ukryci
+    wyglądają jak KOR.</li>
+  <li><b>Uczenie.</b> Model szuka, czym widoczni chorzy różnią się od reszty.</li>
+  <li><b>Pula oceny.</b> Z foldu oceny bierzemy KOR i ukrytych chorych. Widocznych chorych z tego foldu nie bierzemy,
+    bo ich etykieta jest znana.</li>
+  <li><b>Ranking.</b> Model daje każdej osobie z puli wynik, a my sortujemy pulę od najwyższego wyniku.</li>
+  <li><b>Miary</b> (sekcja 4): ilu ukrytych jest na górze listy.</li>
+</ol>
+<p>Powtarzamy to dla 4 układów i 5 list ukrytych, czyli <b>20 razy dla każdego modelu</b>.</p>
+
+<!-- 4 -->
+<h2 id="miary"><span class="nr">4.</span>Miary: R@5% i AUC</h2>
+<h3>R@5% (RecallHidden@5%): ilu ukrytych jest w górnych 5% listy</h3>
+<ol class="kroki">
+  <li>Bierzemy górne 5% rankingu. Przy puli 7 926 osób to 397 miejsc.</li>
+  <li>Liczymy, ilu ukrytych chorych tam trafiło, i dzielimy przez liczbę wszystkich ukrytych w puli.</li>
+  <li>Punkt odniesienia: losowa lista daje ok. 5%, bo górne 5% losowej listy to po prostu losowe 5% ludzi.</li>
+</ol>
+<div class="ramka przyklad">
+  <span class="etykieta">Przykład</span>
+  <p>Regresja w układzie „ocena na foldzie 0” i dla ziarna 0 umieściła w górnych 397 miejscach 56 ze 131 ukrytych,
+    czyli <b>43%</b>. To ok. 8,6 razy więcej niż losowo (5%, czyli ok. 7 osób).</p>
+  <p>Pozostałe 341 miejsc zajmują osoby z KOR. To nie muszą być fałszywe alarmy: w KOR mogą być niewykryci chorzy.
+    Dlatego nie liczymy precyzji, tylko odsetek odnalezionych ukrytych.</p>
+</div>
+<ul>
+  <li><b>Wynik ziarna.</b> Sumujemy odnalezionych ukrytych z 4 foldów i dzielimy przez sumę ukrytych (522 na ziarno).
+    Każdy fold ma własny ranking. W tabelach podajemy średnią z 5 ziaren i zakres od najgorszego do najlepszego.</li>
+  <li><b>R@1% i R@10%</b> to ta sama miara dla górnego 1% i 10% listy.</li>
+  <li><b>Dlaczego 5%?</b> To scenariusz badań przesiewowych: badamy niewielką część populacji z góry listy. Próg
+    ustaliliśmy w planie (#33), zanim policzyliśmy jakikolwiek model.</li>
+</ul>
+
+<h3>AUC: jak dobrze uporządkowana jest cała lista</h3>
+<p>Losujemy jednego ukrytego chorego i jedną osobę z KOR z tej samej puli. <b>AUC to szansa, że chory jest wyżej na
+  liście.</b> 0,5 oznacza losowanie, 1 oznacza, że każdy ukryty jest wyżej od każdej osoby z KOR.</p>
+<div class="ramka uwaga">
+  <span class="etykieta">Dwie miary, dwa pytania</span>
+  <p>AUC ocenia całą listę, a R@5% tylko jej górę. Przykład z naszych danych: kontrola „okres badań” w regresji ma
+    <b>AUC tylko 0,61, ale R@5% aż 59%</b>. Regresja widzi zależność w jednym kierunku: im wcześniejsza data, tym wyżej.
+    Wszyscy pacjenci KOR mają badania z 29.12.2019–26.12.2021. Chorzy mają badania z lat 2010–2024: 57% z nich ma
+    większość badań przed tym okresem, a 37% po nim. Pierwsi lądują na samej górze listy, drudzy na samym dole.
+    Góra listy jest więc bardzo dobra (R@5%), a lista jako całość słaba (AUC).</p>
+</div>
+
+<h3>Oceny bez skrótów: R@5% w podgrupach</h3>
+<p>Na całej puli model może korzystać ze skrótów (sekcja 5), np. z tego, że chory ma badania z innych lat niż KOR.
+  Dlatego liczymy też R@5% w podgrupach, w których dany skrót nie działa:</p>
+<div class="tabela-przewijana"><table>
+  <tr><th>Ocena</th><th>Co porównuje</th><th>Jaki skrót usuwa</th><th class="l">Część ukrytych</th></tr>
+  <tr><td>okno dat</td><td>tylko pacjenci z co najmniej połową rekordów w okresie KOR (29.12.2019–26.12.2021)</td>
+    <td>okres badań</td><td class="l">6,4% (29–38 na ziarno)</td></tr>
+  <tr><td>grupy braków</td><td>ranking osobno w każdej grupie o tym samym zestawie wykonanych bloków badań, potem
+    średnia ważona liczbą ukrytych</td><td>w dużej części wzorzec braków</td><td class="l">75%</td></tr>
+  <tr><td>grupy liczby rekordów</td><td>osobno pacjenci z 1, 2 i 3 rekordami</td><td>liczba badań</td>
+    <td class="l">78%</td></tr>
+</table></div>
+<p>Grupę liczymy, jeśli ma w puli co najmniej 5 ukrytych i 20 osób z KOR. Pacjenci z 4–7 rekordami to sami chorzy
+  (KOR ma najwyżej 3 rekordy), więc nie ma ich z kim porównać i wypadają z tej oceny. W oknie dat jest tak mało
+  ukrytych, że ten wynik jest bardzo niepewny.</p>
+
+<!-- 5 -->
+<h2 id="kontrole"><span class="nr">5.</span>Kontrole, czyli skróty</h2>
+<p><b>Model kontrolny</b> dostaje tylko informacje, które nie są chorobą. Jeśli mimo to dobrze znajduje ukrytych
+  chorych, to grupy różnią się sposobem zbierania danych, a nie tylko chorobą. To właśnie <b>skrót</b>: model może
+  rozpoznać chorego po „opakowaniu” danych, a nie po wynikach badań.</p>
+<div class="tabela-przewijana"><table>
+  <tr><th>Kontrola</th><th>Co widzi model</th><th>Skąd skrót w naszych danych</th></tr>
+  <tr><td>wiek i płeć</td><td>mediana wieku, płeć</td><td>grupy mogą różnić się demografią</td></tr>
+  <tr><td>liczba badań</td><td>liczba rekordów pacjenta</td><td>KOR ma najwyżej 3 rekordy, chorzy do 7</td></tr>
+  <tr><td>okres badań</td><td>data pierwszego i ostatniego badania</td><td>KOR to wyłącznie 2020–2021, chorzy 2010–2024
+    (tylko 6% chorych ma większość badań w okresie KOR)</td></tr>
+  <tr><td>wzorzec braków</td><td>dla każdej z 38 cech: jaka część rekordów pacjenta ma pomiar</td><td>chorym i osobom
+    z KOR zlecano inne zestawy badań</td></tr>
+</table></div>
+<p>Kontrole liczymy <b>tym samym algorytmem co model</b> (regresją), żeby porównanie było uczciwe: różnica wynika wtedy
+  z danych, a nie z siły algorytmu. Wzorzec braków liczymy dodatkowo w HistGradientBoostingu, czyli modelu
+  drzewiastym, jako stały punkt odniesienia.</p>
+<div class="ramka wniosek">
+  <span class="etykieta">Reguła</span>
+  <p>Model z wynikami badań ma sens dopiero wtedy, gdy jest <b>wyraźnie lepszy od kontroli</b>, najlepiej w ocenach bez
+    skrótów. Plan nazywa to bramką (OPCJE §12): model ma pokonać kontrolę braków w ocenie warunkowej, w tych samych
+    ziarnach i o więcej niż rozrzut między ziarnami. Zespół jeszcze jej nie przyjął (decyzje 6–8, #56).</p>
+</div>
+
+<!-- 6 -->
+<h2 id="modele"><span class="nr">6.</span>Co to są nasze modele</h2>
+<div class="dwa">
+  <div class="karta">
+    <h3>Regresja logistyczna</h3>
+    <ul>
+      <li>Każdą cechę standaryzujemy na treningu: średnia 0, odchylenie 1.</li>
+      <li>Model liczy sumę ważoną: <i>w</i><sub>1</sub>·PLT + <i>w</i><sub>2</sub>·CRP + … + <i>w</i><sub>38</sub>·wiek
+        + <i>b</i> i zamienia ją na liczbę od 0 do 1.</li>
+      <li>Wagi dobiera tak, żeby widoczni chorzy mieli wysokie wyniki, a reszta niskie. Kara L2 (C = 1) nie pozwala na
+        skrajne wagi.</li>
+      <li><b>Zaleta:</b> prosta, szybka i czytelna, bo waga mówi, czy cecha podnosi wynik.</li>
+      <li><b>Wada:</b> widzi tylko zależności „im więcej, tym bardziej”. Nie zobaczy, że ryzykowne jest „za dużo
+        albo za mało”.</li>
+    </ul>
+  </div>
+  <div class="karta">
+    <h3>PU Bagging</h3>
+    <ul>
+      <li>50 regresji. Każda uczy się na wszystkich widocznych chorych (ok. 587) i na tylu samo losowo wybranych
+        osobach z reszty treningu.</li>
+      <li>Wynik pacjenta to średnia z 50 modeli.</li>
+      <li><b>Po co:</b> każda regresja widzi zrównoważone klasy, a uśrednienie zmniejsza wpływ przypadkowego doboru
+        i ukrytych chorych w klasie 0 (Mordelet i Vert, 2014).</li>
+      <li>W pierwszym przebiegu był lepszy od pojedynczej regresji <b>w każdym z 5 ziaren</b>, o 0,8–2,9 pkt proc. R@5%.</li>
+    </ul>
+  </div>
+</div>
+<div class="ramka uwaga">
+  <span class="etykieta">Co znaczy wynik modelu</span>
+  <p>Wynik <b>nie jest prawdopodobieństwem tętniaka</b>. Model uczył się „widoczny chory kontra reszta”, a w reszcie są
+    ukryci chorzy. Jeśli chorych ukrywamy losowo, taki model porządkuje ludzi tak samo jak model „chory kontra zdrowy”
+    (Elkan i Noto, 2008). Kolejność ma więc sens, ale same liczby nie są skalibrowane. Dlatego oceniamy tylko
+    kolejność.</p>
+</div>
+<p>Parametry obu modeli zapisaliśmy w <code>6-modelowanie-etap3/etap3/config.py</code> przed pierwszym uruchomieniem
+  i niczego nie stroiliśmy.</p>
+
+<!-- 7 -->
+<h2 id="wyniki"><span class="nr">7.</span>Wyniki pierwszego przebiegu</h2>
+<p>Średnia z 5 ziaren. R@5% w procentach, w nawiasie zakres ziaren. Pionowa kreska na pasku to wynik losowy.</p>
+<div class="tabela-przewijana"><table>
+  <tr><th>Model</th><th class="l">R@5% cała pula</th><th style="width:150px"></th><th class="l">AUC</th>
+    <th class="l">R@5% okno dat</th><th class="l">R@5% grupy braków</th><th class="l">R@5% grupy liczby rekordów</th></tr>
+  <tr class="odn"><td>losowy ranking</td><td class="l">5,4 <span class="zakres">(4,4–6,1)</span></td>
+    <td><div class="pasek"><span class="r" style="width:9%"></span><i style="left:8.3%"></i></div></td>
+    <td class="l">0,50</td><td class="l">6,7</td><td class="l">6,0</td><td class="l">5,3</td></tr>
+  <tr><td>kontrola: wiek i płeć</td><td class="l">2,8 <span class="zakres">(2,1–3,3)</span></td>
+    <td><div class="pasek"><span class="k" style="width:4.7%"></span><i style="left:8.3%"></i></div></td>
+    <td class="l">0,57</td><td class="l">2,5</td><td class="l">2,5</td><td class="l">2,9</td></tr>
+  <tr><td>kontrola: liczba badań</td><td class="l">25,3 <span class="zakres">(24,6–27,2)</span></td>
+    <td><div class="pasek"><span class="k" style="width:42.2%"></span><i style="left:8.3%"></i></div></td>
+    <td class="l">0,65</td><td class="l">26,1</td><td class="l">29,7</td><td class="l"><b>5,0</b></td></tr>
+  <tr><td>kontrola: okres badań</td><td class="l">59,2 <span class="zakres">(57,7–61,1)</span></td>
+    <td><div class="pasek"><span class="k" style="width:98.7%"></span><i style="left:8.3%"></i></div></td>
+    <td class="l">0,61</td><td class="l">31,2</td><td class="l">46,1</td><td class="l">54,6</td></tr>
+  <tr><td>kontrola: wzorzec braków</td><td class="l">51,0 <span class="zakres">(48,7–52,3)</span></td>
+    <td><div class="pasek"><span class="k" style="width:85%"></span><i style="left:8.3%"></i></div></td>
+    <td class="l">0,80</td><td class="l">34,2</td><td class="l">39,1</td><td class="l">51,0</td></tr>
+  <tr><td>kontrola: wzorzec braków (HGB)</td><td class="l">58,4 <span class="zakres">(56,6–60,8)</span></td>
+    <td><div class="pasek"><span class="k" style="width:97.3%"></span><i style="left:8.3%"></i></div></td>
+    <td class="l">0,85</td><td class="l">38,6</td><td class="l">47,5</td><td class="l">50,8</td></tr>
+  <tr class="model"><td>regresja logistyczna (38 cech)</td><td class="l">37,7 <span class="zakres">(36,4–39,3)</span></td>
+    <td><div class="pasek"><span style="width:62.8%"></span><i style="left:8.3%"></i></div></td>
+    <td class="l">0,81</td><td class="l">10,2</td><td class="l">32,0</td><td class="l">41,5</td></tr>
+  <tr class="model"><td>PU Bagging (38 cech)</td><td class="l">39,3 <span class="zakres">(37,9–41,0)</span></td>
+    <td><div class="pasek"><span style="width:65.5%"></span><i style="left:8.3%"></i></div></td>
+    <td class="l">0,82</td><td class="l">10,0</td><td class="l">33,6</td><td class="l">43,9</td></tr>
+</table></div>
+<p class="legenda">Pasek: R@5% na całej puli, skala 0–60%.<b style="background:var(--pasek)"></b>model z wynikami badań
+  <b style="background:var(--pasek-kontrola)"></b>kontrola <b style="background:var(--pasek-losowy)"></b>losowy</p>
+
+<h3>Jak to czytać</h3>
+<ol class="kroki">
+  <li><b>Ocena działa poprawnie.</b> Losowy ranking daje ok. 5%, tyle, ile powinien. Kontrola liczby badań w grupach z
+    tą samą liczbą rekordów spada z 25% do 5,0%, czyli do poziomu losowego: ocena w grupach rzeczywiście usuwa ten skrót.</li>
+  <li><b>Modele coś znajdują.</b> 38–39% ukrytych w górnych 5% to 7–8 razy więcej niż losowo.</li>
+  <li><b>Ale kontrola braków znajduje więcej.</b> Sama informacja, które badania wykonano, daje 51% w tej samej
+    regresji. Modele przegrywają z nią na całej puli (o 12–13 pkt proc.), w grupach braków (o 6–7 pkt proc.) i w oknie dat
+    (o 24 pkt proc.).</li>
+  <li><b>W oknie dat modele są blisko losowania</b>: 10% przy 6,7% losowo. To jednak ok. 3 odnalezionych z ok. 33
+    ukrytych na ziarno, więc wynik jest bardzo niepewny.</li>
+  <li><b>Regresja nie widzi zależności nieliniowych.</b> Dlatego kontrole „wiek i płeć” i „okres badań” wychodzą w niej
+    słabiej niż w modelu drzewiastym (wcześniej: 13% i 96% R@5%).</li>
+</ol>
+<div class="ramka wniosek">
+  <span class="etykieta">Wniosek z pierwszego przebiegu</span>
+  <p>Ten przebieg <b>nie pokazuje</b>, że wartości badań mówią coś o tętniaku ponad różnice w sposobie zbierania danych.
+    Nie pokazuje też, że nie mówią: model dostał wyniki po imputacji, bez informacji o brakach, i jest prosty. Drugi
+    przebieg sprawdza to i kilka innych modeli (<a href="#drugi-przebieg">sekcja 8</a>).</p>
+</div>
+
+<!-- 8 -->
+<h2 id="drugi-przebieg"><span class="nr">8.</span>Drugi przebieg: nowe modele i co z nich wynika</h2>
+<div class="ramka skrot">
+  <span class="etykieta">W skrócie</span>
+  <ul>
+    <li>Lepsze modele znajdują na całej puli dużo więcej ukrytych: model drzewiasty (HGB) 65%, regresja na rangach 60%,
+      PU Bagging z HGB 68%. Regresja z pierwszego przebiegu miała 38%.</li>
+    <li>Prawie cała ta przewaga to jednak skróty. Gdy model dostaje wszystkie skróty (wiek i płeć, liczbę badań, daty
+      i wzorzec braków), dodanie wyników badań zmienia wynik o <b>0,1 pkt proc.</b> (przedział od −0,2 do 0,6).</li>
+    <li>Główny skrót to <b>okres badań</b>: KOR to tylko lata 2020–2021, chorzy to lata 2010–2024, a wyniki badań niosą
+      ślad lat. W oknie dat, gdzie obie grupy mają badania z tego samego okresu, badania mierzone u wszystkich
+      (morfologia i rozmaz) dają wynik na poziomie losowania.</li>
+    <li>Na tych danych nie widać więc jeszcze, żeby same wartości badań wskazywały tętniaka. Rozstrzygnąć to może
+      ocena w oknie dat, ale tam jest tylko 82 chorych.</li>
+  </ul>
+</div>
+
+<h3>Co sprawdziłem</h3>
+<p>12 nowych modeli na tych samych 20 przebiegach (4 układy × 5 list ukrytych), z tymi samymi pulami i miarami.
+  Parametry bez strojenia, jak w pierwszym przebiegu. Modele z pierwszego przebiegu liczą się ponownie i dają
+  identyczne liczby, więc każde porównanie jest parą: ten sam układ, to samo ziarno, ta sama pula.</p>
+<div class="tabela-przewijana"><table>
+  <tr><th>Pytanie</th><th>Porównanie</th></tr>
+  <tr><td>Czy model drzewiasty wyciąga z wyników badań więcej?</td><td>HGB (38 cech) kontra regresja (38 cech)</td></tr>
+  <tr><td>Czy zwykłej regresji szkodzą wartości skrajne?</td><td>regresja na rangach kontra zwykła regresja</td></tr>
+  <tr><td>Czy wyniki badań dodają coś do wzorca braków?</td><td>braki + 38 cech kontra same braki (regresja i HGB)</td></tr>
+  <tr><td>Czy dodają coś do wszystkich skrótów razem?</td><td>wszystkie skróty + 36 badań kontra wszystkie skróty
+    (wiek i płeć, liczba badań, okres badań, wzorzec braków)</td></tr>
+  <tr><td>Ile dają badania bez skrótu przez braki?</td><td>18 badań mierzonych prawie zawsze (morfologia i rozmaz
+    podstawowy, pomiar w ≥ 99% rekordów obu grup) kontra losowy ranking</td></tr>
+  <tr><td>Czy PU Bagging pomaga drzewom tak jak regresji?</td><td>PU Bagging z HGB kontra HGB</td></tr>
+</table></div>
+<p>Do porównań parami dodałem przedziały bootstrap 95% po pacjentach: każdy chory ma średnią trafień z ziaren, w których był
+  ukryty, a bootstrap losuje chorych. To uczciwsza niepewność niż rozrzut 5 ziaren, bo ziarna dzielą tych samych
+  pacjentów.</p>
+
+<div class="dwa">
+  <div class="karta">
+    <h3>HGB (model drzewiasty)</h3>
+    <p>Setki małych drzew decyzyjnych, a każde poprawia błędy poprzednich. Widzi zależności typu „za dużo albo za
+      mało” i połączenia cech, których regresja nie widzi. Ustawienia jak w kontroli braków z pierwszego przebiegu.</p>
+  </div>
+  <div class="karta">
+    <h3>Regresja na rangach</h3>
+    <p>Przed regresją każda wartość zamienia się na swoje miejsce w rozkładzie treningu. Wartość skrajna (u nas do 124
+      odchyleń standardowych) staje się po prostu „najwyższą” i nie przeważa wag. Reszta jak w zwykłej regresji.</p>
+  </div>
+</div>
+
+<h3>Wyniki wszystkich modeli</h3>
+<p>Średnia z 5 ziaren, R@5% w procentach. Pierwsze pięć modeli to modele pierwszego przebiegu: dały identyczne
+  liczby.</p>
+<div class="tabela-przewijana"><table>
+  <tr><th>Model</th><th class="l">R@5% cała pula</th><th style="width:100px"></th><th class="l">AUC</th>
+    <th class="l">R@5% okno dat</th><th class="l">R@5% grupy braków</th><th class="l">R@5% grupy liczby rekordów</th></tr>
+  <tr class="sekcja"><td colspan="7">Punkt odniesienia</td></tr>
+  <tr class="odn"><td>losowy ranking</td><td class="l">5,4 <span class="zakres">(4,4–6,1)</span></td><td><div class="pasek"><span class="r" style="width:5.4%"></span><i style="left:5%"></i></div></td><td class="l">0,50</td><td class="l">6,7</td><td class="l">6,0</td><td class="l">5,3</td></tr>
+  <tr class="sekcja"><td colspan="7">Kontrole (bez wyników badań)</td></tr>
+  <tr class=""><td>kontrola: wzorzec braków</td><td class="l">51,0 <span class="zakres">(48,7–52,3)</span></td><td><div class="pasek"><span class="k" style="width:51.0%"></span><i style="left:5%"></i></div></td><td class="l">0,80</td><td class="l">34,2</td><td class="l">39,1</td><td class="l">51,0</td></tr>
+  <tr class=""><td>kontrola: wzorzec braków (HGB)</td><td class="l">58,4 <span class="zakres">(56,6–60,8)</span></td><td><div class="pasek"><span class="k" style="width:58.4%"></span><i style="left:5%"></i></div></td><td class="l">0,85</td><td class="l">38,6</td><td class="l">47,5</td><td class="l">50,8</td></tr>
+  <tr class=""><td>kontrola: wszystkie skróty</td><td class="l">76,0 <span class="zakres">(75,7–76,4)</span></td><td><div class="pasek"><span class="k" style="width:76.0%"></span><i style="left:5%"></i></div></td><td class="l">0,87</td><td class="l">39,9</td><td class="l">71,6</td><td class="l">76,6</td></tr>
+  <tr class=""><td>kontrola: wszystkie skróty (HGB)</td><td class="l">96,6 <span class="zakres">(96,2–97,5)</span></td><td><div class="pasek"><span class="k" style="width:96.6%"></span><i style="left:5%"></i></div></td><td class="l">0,99</td><td class="l">50,7</td><td class="l">89,9</td><td class="l">96,2</td></tr>
+  <tr class="sekcja"><td colspan="7">Same wyniki badań</td></tr>
+  <tr class="model"><td>regresja logistyczna (38 cech)</td><td class="l">37,7 <span class="zakres">(36,4–39,3)</span></td><td><div class="pasek"><span class="" style="width:37.7%"></span><i style="left:5%"></i></div></td><td class="l">0,81</td><td class="l">10,2</td><td class="l">32,0</td><td class="l">41,5</td></tr>
+  <tr class="model"><td>PU Bagging (38 cech)</td><td class="l">39,3 <span class="zakres">(37,9–41,0)</span></td><td><div class="pasek"><span class="" style="width:39.3%"></span><i style="left:5%"></i></div></td><td class="l">0,82</td><td class="l">10,0</td><td class="l">33,6</td><td class="l">43,9</td></tr>
+  <tr class="model"><td>regresja na rangach (38 cech)</td><td class="l">60,2 <span class="zakres">(59,6–61,1)</span></td><td><div class="pasek"><span class="" style="width:60.2%"></span><i style="left:5%"></i></div></td><td class="l">0,87</td><td class="l">10,9</td><td class="l">52,3</td><td class="l">62,6</td></tr>
+  <tr class="model"><td>HGB (38 cech)</td><td class="l">64,6 <span class="zakres">(64,0–65,1)</span></td><td><div class="pasek"><span class="" style="width:64.6%"></span><i style="left:5%"></i></div></td><td class="l">0,90</td><td class="l">20,5</td><td class="l">54,7</td><td class="l">66,1</td></tr>
+  <tr class="model"><td>PU Bagging z HGB (38 cech)</td><td class="l">67,8 <span class="zakres">(66,9–68,6)</span></td><td><div class="pasek"><span class="" style="width:67.8%"></span><i style="left:5%"></i></div></td><td class="l">0,91</td><td class="l">25,2</td><td class="l">58,3</td><td class="l">68,8</td></tr>
+  <tr class="model"><td>regresja (18 badań zawsze mierzonych)</td><td class="l">18,6 <span class="zakres">(16,7–21,6)</span></td><td><div class="pasek"><span class="" style="width:18.6%"></span><i style="left:5%"></i></div></td><td class="l">0,69</td><td class="l">4,5</td><td class="l">16,4</td><td class="l">17,9</td></tr>
+  <tr class="model"><td>HGB (18 badań zawsze mierzonych)</td><td class="l">24,4 <span class="zakres">(23,0–25,5)</span></td><td><div class="pasek"><span class="" style="width:24.4%"></span><i style="left:5%"></i></div></td><td class="l">0,72</td><td class="l">8,6</td><td class="l">20,6</td><td class="l">24,7</td></tr>
+  <tr class="sekcja"><td colspan="7">Wyniki badań razem ze skrótami</td></tr>
+  <tr class="model"><td>HGB (38 cech bez imputacji)</td><td class="l">69,6 <span class="zakres">(68,4–71,6)</span></td><td><div class="pasek"><span class="" style="width:69.6%"></span><i style="left:5%"></i></div></td><td class="l">0,91</td><td class="l">19,3</td><td class="l">58,6</td><td class="l">72,0</td></tr>
+  <tr class="model"><td>regresja: braki + 38 cech</td><td class="l">60,3 <span class="zakres">(58,4–61,5)</span></td><td><div class="pasek"><span class="" style="width:60.3%"></span><i style="left:5%"></i></div></td><td class="l">0,88</td><td class="l">24,9</td><td class="l">48,4</td><td class="l">62,0</td></tr>
+  <tr class="model"><td>HGB: braki + 38 cech</td><td class="l">73,8 <span class="zakres">(72,8–74,5)</span></td><td><div class="pasek"><span class="" style="width:73.8%"></span><i style="left:5%"></i></div></td><td class="l">0,93</td><td class="l">38,5</td><td class="l">64,9</td><td class="l">71,4</td></tr>
+  <tr class="model"><td>regresja: wszystkie skróty + 36 badań</td><td class="l">75,7 <span class="zakres">(74,9–76,6)</span></td><td><div class="pasek"><span class="" style="width:75.7%"></span><i style="left:5%"></i></div></td><td class="l">0,90</td><td class="l">44,0</td><td class="l">70,8</td><td class="l">73,7</td></tr>
+  <tr class="model"><td>HGB: wszystkie skróty + 36 badań</td><td class="l">96,8 <span class="zakres">(96,6–96,9)</span></td><td><div class="pasek"><span class="" style="width:96.8%"></span><i style="left:5%"></i></div></td><td class="l">0,99</td><td class="l">53,4</td><td class="l">90,1</td><td class="l">96,1</td></tr>
+</table></div>
+<p class="legenda">Pasek: R@5% na całej puli, skala 0–100%, kreska = 5% (losowo).<b style="background:var(--pasek)"></b>model
+  z wynikami badań <b style="background:var(--pasek-kontrola)"></b>kontrola <b style="background:var(--pasek-losowy)"></b>losowy</p>
+
+<h3>Porównania parami</h3>
+<p>Różnica „model − punkt odniesienia” w punktach procentowych R@5%, liczona na tych samych pulach. Pod liczbą
+  przedział bootstrap 95% po pacjentach. Zielony: przedział powyżej zera. Czerwony: poniżej zera. Szary: nie odróżniamy
+  od zera.</p>
+<div class="tabela-przewijana"><table>
+  <tr><th>Pytanie</th><th class="l">cała pula</th><th class="l">grupy braków</th><th class="l">grupy liczby rekordów</th>
+    <th class="l">okno dat</th></tr>
+  <tr><td>model drzewiasty zamiast regresji</td><td class="l plus">28,4<br><span class="ci">25,4 do 31,2</span></td><td class="l plus">24,0<br><span class="ci">20,8 do 27,1</span></td><td class="l plus">26,0<br><span class="ci">22,7 do 29,4</span></td><td class="l plus">10,9<br><span class="ci">0,2 do 21,1</span></td></tr>
+  <tr><td>PU Bagging dla drzew</td><td class="l plus">3,1<br><span class="ci">1,8 do 4,4</span></td><td class="l plus">3,4<br><span class="ci">1,6 do 5,3</span></td><td class="l plus">3,2<br><span class="ci">1,7 do 4,7</span></td><td class="l plus">5,6<br><span class="ci">1,0 do 11,0</span></td></tr>
+  <tr><td>rangi zamiast wartości (wartości skrajne)</td><td class="l plus">23,8<br><span class="ci">20,7 do 26,6</span></td><td class="l plus">21,6<br><span class="ci">18,4 do 24,8</span></td><td class="l plus">22,2<br><span class="ci">19,1 do 25,3</span></td><td class="l zero">1,0<br><span class="ci">−4,9 do 6,9</span></td></tr>
+  <tr><td>wyniki badań ponad wzorzec braków: regresja</td><td class="l plus">9,4<br><span class="ci">7,2 do 11,5</span></td><td class="l plus">9,7<br><span class="ci">6,9 do 12,5</span></td><td class="l plus">11,1<br><span class="ci">8,4 do 13,8</span></td><td class="l zero">−5,6<br><span class="ci">−14,8 do 3,7</span></td></tr>
+  <tr><td>wyniki badań ponad wzorzec braków: HGB</td><td class="l plus">16,2<br><span class="ci">13,6 do 18,4</span></td><td class="l plus">18,0<br><span class="ci">14,9 do 20,9</span></td><td class="l plus">21,3<br><span class="ci">18,6 do 24,3</span></td><td class="l zero">2,2<br><span class="ci">−8,6 do 13,7</span></td></tr>
+  <tr><td>mediany bez imputacji ponad wzorzec braków: HGB</td><td class="l plus">11,6<br><span class="ci">8,5 do 14,6</span></td><td class="l plus">11,4<br><span class="ci">7,5 do 15,4</span></td><td class="l plus">21,8<br><span class="ci">18,7 do 25,0</span></td><td class="l minus">−18,0<br><span class="ci">−29,3 do −6,9</span></td></tr>
+  <tr><td>wyniki badań ponad wszystkie skróty: regresja</td><td class="l zero">−0,3<br><span class="ci">−1,7 do 0,9</span></td><td class="l zero">−1,0<br><span class="ci">−2,6 do 0,8</span></td><td class="l minus">−3,1<br><span class="ci">−4,6 do −1,7</span></td><td class="l zero">4,4<br><span class="ci">−2,5 do 11,6</span></td></tr>
+  <tr><td>wyniki badań ponad wszystkie skróty: HGB</td><td class="l zero">0,1<br><span class="ci">−0,2 do 0,6</span></td><td class="l zero">0,6<br><span class="ci">−0,5 do 1,9</span></td><td class="l zero">−0,1<br><span class="ci">−0,6 do 0,4</span></td><td class="l zero">2,1<br><span class="ci">−5,8 do 9,5</span></td></tr>
+  <tr><td>18 badań bez braków kontra losowy: regresja</td><td class="l plus">12,2<br><span class="ci">9,9 do 14,6</span></td><td class="l plus">9,2<br><span class="ci">6,4 do 11,6</span></td><td class="l plus">11,5<br><span class="ci">8,7 do 14,1</span></td><td class="l zero">−4,2<br><span class="ci">−11,0 do 3,0</span></td></tr>
+  <tr><td>18 badań bez braków kontra losowy: HGB</td><td class="l plus">19,3<br><span class="ci">16,9 do 21,7</span></td><td class="l plus">14,4<br><span class="ci">11,7 do 17,1</span></td><td class="l plus">19,2<br><span class="ci">16,5 do 22,1</span></td><td class="l zero">−0,8<br><span class="ci">−8,7 do 6,6</span></td></tr>
+</table></div>
+<p class="legenda">Ocena obejmuje 1 199 chorych, którzy byli ukryci w co najmniej jednym ziarnie: 899 w grupach braków,
+  930 w grupach liczby rekordów i tylko 72 w oknie dat.</p>
+
+<h3>Dlaczego okres badań jest tak ważny</h3>
+<p>Wszyscy pacjenci KOR mają badania z 29.12.2019–26.12.2021. Chorzy mają badania z lat 2010–2024 i tylko 6% z nich
+  (82 osoby w foldach 0–3) ma większość badań w tym samym okresie. Sprawdziłem więc, czy same wyniki badań zdradzają,
+  z jakich lat pochodzą. Model uczy się wtedy nie choroby, tylko okresu, a jakość mierzy AUC z walidacji krzyżowej
+  (0,5 = wyniki nic nie mówią o okresie).</p>
+<div class="karta">
+  <p class="legenda" style="margin-top:0">AUC, skala od 0,5 (nic) do 1 (pełne rozróżnienie). Regresja na rangach, chyba że zaznaczono HGB.</p>
+  <h3 style="margin-top:6px">A. Chorzy z badaniami sprzed okna kontra po oknie</h3>
+  <div class="auc-wiersz"><span>18 badań zawsze mierzonych</span><div class="pasek"><span class="k" style="width:67.2%"></span></div><b>0,84</b></div>
+  <div class="auc-wiersz"><span>ta sama osiemnastka bez MCHC, MCV, BAZO, %BAZO</span><div class="pasek"><span class="k" style="width:52.4%"></span></div><b>0,76</b></div>
+  <div class="auc-wiersz"><span>sama morfologia (10 badań)</span><div class="pasek"><span class="k" style="width:55%"></span></div><b>0,78</b></div>
+  <div class="auc-wiersz"><span>36 badań (HGB)</span><div class="pasek"><span class="k" style="width:90.8%"></span></div><b>0,95</b></div>
+  <h3>B. KOR z 2021 kontra KOR z 2020</h3>
+  <div class="auc-wiersz"><span>18 badań zawsze mierzonych</span><div class="pasek"><span class="k" style="width:17.6%"></span></div><b>0,59</b></div>
+  <div class="auc-wiersz"><span>36 badań (HGB)</span><div class="pasek"><span class="k" style="width:56.4%"></span></div><b>0,78</b></div>
+  <h3>C. W tym samym okresie: chorzy z okna kontra KOR</h3>
+  <div class="auc-wiersz"><span>18 badań zawsze mierzonych</span><div class="pasek"><span style="width:35%"></span></div><b>0,68</b></div>
+  <div class="auc-wiersz"><span>36 badań</span><div class="pasek"><span style="width:45%"></span></div><b>0,73</b></div>
+  <p class="legenda">C: przedział 95% dla 18 badań 0,63–0,74, dla 36 badań 0,68–0,78 (82 chorych). HGB wypada tu słabiej
+    (0,60 i 0,63), bo chorych jest za mało na model drzewiasty.</p>
+</div>
+<ul>
+  <li><b>Wyniki badań niosą wyraźny ślad lat.</b> Już z samej morfologii i rozmazu da się w dużej mierze odgadnąć, czy
+    chory miał badania przed 2020 rokiem, czy po 2021 roku. Ślad jest rozłożony na wiele badań: po usunięciu czterech
+    najmocniejszych wskaźników AUC spada tylko do 0,76. Najpewniej to zmiany aparatury i metod w laboratorium, ale
+    mogą to być też zmiany w samej grupie chorych.</li>
+  <li><b>Na całej puli model może więc znajdować chorych po latach badań.</b> Chory z 2015 roku różni się od KOR z 2020
+    roku i chorobą, i okresem, a tych dwóch rzeczy nie da się rozdzielić, bo w 2015 roku nie ma KOR.</li>
+  <li><b>W tym samym okresie sygnał jest, ale umiarkowany.</b> Gdy porównujemy chorych i KOR z tych samych lat, wyniki
+    badań odróżniają ich z AUC ok. 0,68–0,73. Nie wiemy jeszcze, czy to cecha tętniaka, czy innej sytuacji
+    klinicznej chorych w czasie badań.</li>
+</ul>
+
+<div class="ramka przyklad">
+  <span class="etykieta">Przykład śladu okresu: WPT i INR</span>
+  <p>Regresja na rangach najmocniej waży dwa badania krzepnięcia, WPT i INR, oba z dodatnią wagą. W fizjologii zmieniają
+    się one w przeciwnych kierunkach, bo oba wynikają z czasu protrombinowego. Model wykorzystuje więc nie krzepliwość,
+    tylko to, jak WPT przelicza się na INR. A to zmienia się z latami:</p>
+  <div class="tabela-przewijana"><table>
+    <tr><th>Rekordy z WPT 90–110%</th><th class="l">mediana INR</th></tr>
+    <tr><td>lata 2011–2018 (tylko chorzy)</td><td class="l">0,98–1,05</td></tr>
+    <tr><td>lata 2019–2021 (w tym wszyscy KOR)</td><td class="l">0,94–0,95 (chorzy z okna: 0,92)</td></tr>
+    <tr><td>lata 2022–2024 (tylko chorzy)</td><td class="l">1,01–1,05</td></tr>
+  </table></div>
+  <p>Przy tym samym WPT chory z 2015 albo 2023 roku ma wyższe INR niż osoba z KOR, a chory z okna dat ma takie samo.
+    To wygląda na zmianę odczynnika albo kalibracji w laboratorium, a nie na cechę tętniaka.</p>
+</div>
+
+<h3>Eksperyment: trening tylko w oknie dat</h3>
+<p>Skoro model uczony na wszystkich chorych uczy się też okresu, sprawdziłem model uczony wyłącznie na pacjentach
+  z okna dat: wszyscy KOR i chorzy z okna (w treningu 30–41 widocznych chorych). Oceniam go na tej samej puli co
+  „R@5% okno dat” (29–38 ukrytych na ziarno, losowo ok. 6–7%).</p>
+<div class="tabela-przewijana"><table>
+  <tr><th>Model</th><th class="l">uczony na wszystkich danych:<br>R@5% w oknie (AUC)</th>
+    <th class="l">uczony tylko w oknie:<br>R@5% w oknie (AUC)</th></tr>
+  <tr><td>kontrola: wzorzec braków (regresja)</td><td class="l">34,2 (0,71)</td><td class="l">29,0 (0,76)</td></tr>
+  <tr class="model"><td>regresja na rangach (18 badań zawsze mierzonych)</td><td class="l">2,5 (0,50)</td><td class="l">7,8 (0,64)</td></tr>
+  <tr class="model"><td>regresja na rangach (36 badań)</td><td class="l">11,9 (0,56)</td><td class="l">10,7 (0,70)</td></tr>
+  <tr class="model"><td>HGB (36 badań)</td><td class="l">17,0 (0,69)</td><td class="l">7,5 (0,53)</td></tr>
+  <tr class="model"><td>regresja na rangach (braki + 36 badań)</td><td class="l">20,8 (0,68)</td><td class="l">35,3 (0,78)</td></tr>
+</table></div>
+<ul>
+  <li><b>Model na 18 badaniach uczony na wszystkich danych ma w oknie AUC 0,50</b>, czyli nic. Na całej puli ta sama
+    osiemnastka badań znajduje kilka razy więcej ukrytych niż losowanie, więc tam znajdowała ich głównie po okresie.</li>
+  <li><b>Trening w oknie poprawia AUC modeli z samymi badaniami</b> (0,50 → 0,64 i 0,56 → 0,70), ale góra listy zostaje
+    słaba: 8–11% ukrytych w górnych 5% przy ok. 6–7% losowo. HGB przy ok. 35 chorych w treningu się przeucza.</li>
+  <li><b>Wzorzec braków nadal wygrywa także w oknie</b> (29–34%). Dodanie do niego wyników badań daje +6,9 pkt proc.,
+    ale przedział 95% to od −5,0 do +18,3, więc przy 72 chorych nie odróżniamy tego od zera.</li>
+</ul>
+
+<h3>Wnioski</h3>
+<ol class="kroki">
+  <li><b>Technicznie lepsze modele są naprawdę lepsze.</b> HGB daje +28 pkt proc. względem regresji, rangi +24 pkt,
+    a PU Bagging z HGB +3 pkt względem samego HGB, z przedziałami powyżej zera. Zwykłej regresji z pierwszego przebiegu
+    szkodziły głównie wartości skrajne.</li>
+  <li><b>Wyniki badań dodają dużo do samego wzorca braków:</b> +9 pkt w regresji i +16 pkt w HGB, także w grupach
+    braków i liczby rekordów. To odpowiedź na otwarte pytanie z pierwszego przebiegu.</li>
+  <li><b>Nie dodają jednak nic do wszystkich skrótów razem.</b> HGB na samych skrótach znajduje 97% ukrytych, a 36 badań
+    zmienia to o 0,1 pkt. W oknie dat różnica to +2 do +4 pkt, ale przedziały obejmują zero.</li>
+  <li><b>Najmocniejszy skrót to okres badań, a wyniki badań go przenoszą.</b> Ślad lat widać nawet w samej morfologii
+    i rozmazie (AUC 0,84), a najmocniejsze cechy regresji, WPT i INR, to ślad zmiany w laboratorium.</li>
+  <li><b>W oknie dat badania mierzone u wszystkich są na poziomie losowania</b> (4–9% przy ok. 7–8% losowo). Trening
+    tylko w oknie poprawia AUC, ale nie górę listy.</li>
+  <li><b>W oknie dat najsilniejszy zostaje wzorzec braków</b> (29–39%). Wyniki badań nie dodają do niego niczego, co
+    dałoby się odróżnić od zera.</li>
+  <li><b>Uwaga na bramkę.</b> Gdyby liczyć ją w grupach braków, przeszłyby ją modele z wynikami badań, np. HGB:
+    braki + 38 cech wygrywa w grupach braków z kontrolą braków (HGB) średnio o 17–18 pkt, w każdym ziarnie. Ta przewaga znika jednak, gdy model zna okres badań,
+    i nie widać jej w oknie dat. Bramka w grupach braków przepuściłaby więc model, który rozpoznaje okres, a nie chorobę.</li>
+</ol>
+
+<h3>Co proponuję dalej</h3>
+<ol class="kroki">
+  <li><b>Bramka w oknie dat.</b> Tylko tam okres badań nie odróżnia chorych od KOR. Proponuję liczyć bramkę (decyzja 7,
+    #56) właśnie tam, z przedziałem bootstrap po pacjentach. Wynik na całej puli traktować opisowo.</li>
+  <li><b>Zapytać o dane.</b> Największa poprawa to KOR z innych lat (2010–2019, 2022–2024) albo więcej chorych
+    z 2020–2021. Bez tego dla 94% chorych nie da się oddzielić choroby od okresu.</li>
+  <li><b>Regresja zawsze na rangach.</b> Zwykła regresja przegrywa przez wartości skrajne. Rangi to prosta poprawka, bez
+    usuwania pacjentów.</li>
+  <li><b>Nie stroić modeli na całej puli.</b> Optuna nauczyłaby się wtedy jeszcze lepiej rozpoznawać okres. Strojenie ma
+    sens dopiero z oceną w oknie dat.</li>
+  <li><b>Zdecydować, czym jest wzorzec braków.</b> To najsilniejszy sygnał także w oknie dat. Może być skrótem (inne
+    oddziały zlecają inne badania) albo sygnałem klinicznym (lekarz zleca badania, gdy coś podejrzewa). To decyzja
+    zespołu, nie wynik modelu.</li>
+</ol>
+
+
+<!-- 9 -->
+<h2 id="colab"><span class="nr">9.</span>Lokalnie czy Colab</h2>
+<p><b>Lokalnie.</b> Pierwszy przebieg etapu 3 (8 modeli × 20 przebiegów) liczy się na Twoim MacBooku (Apple M5,
+  10 rdzeni, 16 GB) w 21 s i zajmuje ok. 0,9 GB pamięci. Drugi przebieg (17 modeli) trwa ok. 18 minut i zajmuje
+  ok. 1,1 GB; prawie cały czas zabiera PU Bagging z HGB. Imputacja MICE w etapie 2 trwa ok. 7 min, też lokalnie.
+  Oba przebiegi uruchomione drugi raz dają identyczne pliki.</p>
+<ul>
+  <li>Colab nie byłby szybszy w odczuwalny sposób, a wymagałby wgrania prawdziwych danych pacjentów na serwery Google.</li>
+  <li>Colab może się przydać dopiero przy ciężkim strojeniu albo sieciach neuronowych. Nawet wtedy najpierw warto
+    policzyć równolegle na 10 rdzeniach.</li>
+</ul>
+
+<!-- 10 -->
+<h2 id="slownik"><span class="nr">10.</span>Słowniczek</h2>
+<dl class="slownik">
+  <dt>P, U, PU</dt><dd>Pozytywni (potwierdzeni chorzy, NEURO) i nieoznaczeni (KOR: nie wiemy, kto jest chory).</dd>
+  <dt>rekord</dt><dd>Jeden tydzień badań jednego pacjenta.</dd>
+  <dt>cecha</dt><dd>Jedna kolumna wejścia modelu: wynik badania, wiek albo płeć. Mamy ich 38.</dd>
+  <dt>profil pacjenta</dt><dd>Jeden wiersz na pacjenta: mediana każdej cechy z jego rekordów.</dd>
+  <dt>fold</dt><dd>Jedna z 5 części pacjentów. Foldy 0–3 są robocze, fold 4 jest odłożony do końcowego testu.</dd>
+  <dt>układ</dt><dd>Trening na 3 foldach roboczych, ocena na czwartym. Są 4 układy robocze.</dd>
+  <dt>ziarno</dt><dd>Numer losowania (0–4). Ustala, którzy chorzy są ukryci, i pozwala powtórzyć wynik co do bitu.</dd>
+  <dt>ukryci chorzy</dt><dd>40% chorych, którym na czas treningu zmieniamy etykietę na 0. Służą do oceny.</dd>
+  <dt>pula oceny</dt><dd>KOR i ukryci chorzy z foldu oceny. Ją porządkuje model.</dd>
+  <dt>MICE</dt><dd>Metoda uzupełniania braków: każdą cechę przewiduje z pozostałych, w kilku rundach.</dd>
+  <dt>R@q (RecallHidden@q)</dt><dd>Jaka część ukrytych trafia do górnych q% rankingu. Losowo ok. q.</dd>
+  <dt>AUC</dt><dd>Szansa, że losowy ukryty chory jest na liście wyżej niż losowa osoba z KOR. Losowo 0,5.</dd>
+  <dt>skrót</dt><dd>Różnica między grupami wynikająca ze sposobu zbierania danych, a nie z choroby.</dd>
+  <dt>kontrola</dt><dd>Model, który widzi tylko skrót. Wyznacza poziom, który model właściwy musi pobić.</dd>
+  <dt>ocena warunkowa</dt><dd>R@5% liczone w podgrupach, w których dany skrót nie działa.</dd>
+  <dt>bramka</dt><dd>Warunek przejścia dalej: model pokonuje kontrolę braków w ocenie warunkowej.</dd>
+  <dt>HGB, HistGradientBoosting</dt><dd>Model drzewiasty: wiele małych drzew decyzyjnych, każde poprawia błędy
+    poprzednich. Widzi zależności nieliniowe. (Nie mylić z badaniem HGB, czyli hemoglobiną).</dd>
+</dl>
+
+<footer>
+  Źródło liczb: <code>6-modelowanie-etap3/results/</code> z 05.12.2026 (odcisk danych <code>5533b2a275e4a82a</code>, przydziału
+  <code>8b1e6b58b3c73ea2</code>), kod w <code>6-modelowanie-etap3/</code> w repo <code>aneurysm-data</code>, gałąź <code>etap3-modelowanie-lk</code> (wejście: etapy 1 i 2 z <code>aneurysm-pu-modeling</code>).
+  Drugi przebieg: <code>6-modelowanie-etap3/results/drugi_przebieg/</code> (kod: <code>6-modelowanie-etap3/porownaj.py</code>).
+  Diagnostyka okresu, trening w oknie i przedziały bootstrap: skrypty w <code>6-modelowanie-etap3/objasnienia/skrypty/</code>.
+  Plik leży w <code>6-modelowanie-etap3/objasnienia/</code>.
+</footer>
+</main>
+</div>
+</body>
+</html>

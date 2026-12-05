@@ -1,0 +1,201 @@
+model,trening,ziarno,uklad,widoczni_chorzy_w_treningu,ukrytych,trafienia,AUC
+kontrola braków (regresja),wszystkie dane,0,roboczy_0,587,10,5.0,0.7723669018601667
+kontrola braków (regresja),tylko okno,0,roboczy_0,34,10,2.0,0.7518024374599102
+regresja na rangach (18 badań),wszystkie dane,0,roboczy_0,587,10,0.0,0.43394483643361126
+regresja na rangach (18 badań),tylko okno,0,roboczy_0,34,10,1.0,0.6122001282873637
+regresja na rangach (36 badań),wszystkie dane,0,roboczy_0,587,10,1.0,0.5880692751763952
+regresja na rangach (36 badań),tylko okno,0,roboczy_0,34,10,3.0,0.7003335471456061
+regresja na rangach (braki + 36 badań),wszystkie dane,0,roboczy_0,587,10,2.0,0.729493264913406
+regresja na rangach (braki + 36 badań),tylko okno,0,roboczy_0,34,10,3.0,0.7816164207825529
+HGB (36 badań),wszystkie dane,0,roboczy_0,587,10,3.0,0.6576651699807569
+HGB (36 badań),tylko okno,0,roboczy_0,34,10,1.0,0.41046183450930085
+kontrola braków (regresja),wszystkie dane,1,roboczy_0,587,12,5.0,0.6588037203335472
+kontrola braków (regresja),tylko okno,1,roboczy_0,35,12,2.0,0.7674096643147316
+regresja na rangach (18 badań),wszystkie dane,1,roboczy_0,587,12,0.0,0.5049604447295275
+regresja na rangach (18 badań),tylko okno,1,roboczy_0,35,12,1.0,0.5834723113106692
+regresja na rangach (36 badań),wszystkie dane,1,roboczy_0,587,12,2.0,0.660017104981826
+regresja na rangach (36 badań),tylko okno,1,roboczy_0,35,12,2.0,0.7318152661962796
+regresja na rangach (braki + 36 badań),wszystkie dane,1,roboczy_0,587,12,2.0,0.7621231558691469
+regresja na rangach (braki + 36 badań),tylko okno,1,roboczy_0,35,12,4.0,0.828137695103699
+HGB (36 badań),wszystkie dane,1,roboczy_0,587,12,0.0,0.5769510369895232
+HGB (36 badań),tylko okno,1,roboczy_0,35,12,1.0,0.7366420782552918
+kontrola braków (regresja),wszystkie dane,2,roboczy_0,587,7,5.0,0.8637313296068907
+kontrola braków (regresja),tylko okno,2,roboczy_0,39,7,2.0,0.7961605424722809
+regresja na rangach (18 badań),wszystkie dane,2,roboczy_0,587,7,0.0,0.5512691285622652
+regresja na rangach (18 badań),tylko okno,2,roboczy_0,39,7,1.0,0.6485476037753137
+regresja na rangach (36 badań),wszystkie dane,2,roboczy_0,587,7,1.0,0.6762026940346376
+regresja na rangach (36 badań),tylko okno,2,roboczy_0,39,7,0.0,0.6661779529002108
+regresja na rangach (braki + 36 badań),wszystkie dane,2,roboczy_0,587,7,1.0,0.7209749839640796
+regresja na rangach (braki + 36 badań),tylko okno,2,roboczy_0,39,7,3.0,0.8300558966370384
+HGB (36 badań),wszystkie dane,2,roboczy_0,587,7,2.0,0.7508109594062127
+HGB (36 badań),tylko okno,2,roboczy_0,39,7,0.0,0.38517364611014393
+kontrola braków (regresja),wszystkie dane,3,roboczy_0,587,7,2.0,0.6820855859983506
+kontrola braków (regresja),tylko okno,3,roboczy_0,36,7,1.0,0.7299184458902227
+regresja na rangach (18 badań),wszystkie dane,3,roboczy_0,587,7,0.0,0.45802254192247777
+regresja na rangach (18 badań),tylko okno,3,roboczy_0,36,7,0.0,0.6239897370109044
+regresja na rangach (36 badań),wszystkie dane,3,roboczy_0,587,7,2.0,0.5793640612113993
+regresja na rangach (36 badań),tylko okno,3,roboczy_0,36,7,0.0,0.6361403830294144
+regresja na rangach (braki + 36 badań),wszystkie dane,3,roboczy_0,587,7,2.0,0.6566480344543205
+regresja na rangach (braki + 36 badań),tylko okno,3,roboczy_0,36,7,2.0,0.7064235315678549
+HGB (36 badań),wszystkie dane,3,roboczy_0,587,7,1.0,0.6543755154403006
+HGB (36 badań),tylko okno,3,roboczy_0,36,7,0.0,0.5215889306331898
+kontrola braków (regresja),wszystkie dane,4,roboczy_0,587,7,4.0,0.7341885824246311
+kontrola braków (regresja),tylko okno,4,roboczy_0,38,7,0.6153846153846154,0.7137817282140566
+regresja na rangach (18 badań),wszystkie dane,4,roboczy_0,587,7,0.0,0.40870521396499593
+regresja na rangach (18 badań),tylko okno,4,roboczy_0,38,7,0.0,0.5788509117566205
+regresja na rangach (36 badań),wszystkie dane,4,roboczy_0,587,7,1.0,0.6318519197287638
+regresja na rangach (36 badań),tylko okno,4,roboczy_0,38,7,0.0,0.7058370750481078
+regresja na rangach (braki + 36 badań),wszystkie dane,4,roboczy_0,587,7,2.0,0.8476495922294511
+regresja na rangach (braki + 36 badań),tylko okno,4,roboczy_0,38,7,3.0,0.881224227984972
+HGB (36 badań),wszystkie dane,4,roboczy_0,587,7,1.0,0.8624392925868231
+HGB (36 badań),tylko okno,4,roboczy_0,38,7,3.0,0.7055530101713552
+kontrola braków (regresja),wszystkie dane,0,roboczy_1,587,9,4.0,0.7518242973604699
+kontrola braków (regresja),tylko okno,0,roboczy_1,34,9,3.0,0.8136223704463826
+regresja na rangach (18 badań),wszystkie dane,0,roboczy_1,587,9,0.0,0.5829200159626019
+regresja na rangach (18 badań),tylko okno,0,roboczy_1,34,9,1.0,0.6940026224274556
+regresja na rangach (36 badań),wszystkie dane,0,roboczy_1,587,9,2.0,0.6264608631206887
+regresja na rangach (36 badań),tylko okno,0,roboczy_1,34,9,1.0,0.7059745738555385
+regresja na rangach (braki + 36 badań),wszystkie dane,0,roboczy_1,587,9,4.0,0.7689555897611311
+regresja na rangach (braki + 36 badań),tylko okno,0,roboczy_1,34,9,4.0,0.7661193774585258
+HGB (36 badań),wszystkie dane,0,roboczy_1,587,9,2.0,0.8255515649050795
+HGB (36 badań),tylko okno,0,roboczy_1,34,9,1.0,0.6487586226554929
+kontrola braków (regresja),wszystkie dane,1,roboczy_1,587,6,2.0,0.6538716435779032
+kontrola braków (regresja),tylko okno,1,roboczy_1,30,6,2.0,0.8045792714212416
+regresja na rangach (18 badań),wszystkie dane,1,roboczy_1,587,6,0.0,0.5751453736959125
+regresja na rangach (18 badań),tylko okno,1,roboczy_1,30,6,0.0,0.711219428766889
+regresja na rangach (36 badań),wszystkie dane,1,roboczy_1,587,6,1.0,0.7009363776295536
+regresja na rangach (36 badań),tylko okno,1,roboczy_1,30,6,0.0,0.625342055755088
+regresja na rangach (braki + 36 badań),wszystkie dane,1,roboczy_1,587,6,2.0,0.8650376261330597
+regresja na rangach (braki + 36 badań),tylko okno,1,roboczy_1,30,6,2.0,0.6914443304258594
+HGB (36 badań),wszystkie dane,1,roboczy_1,587,6,2.0,0.8214896528134086
+HGB (36 badań),tylko okno,1,roboczy_1,30,6,0.0,0.5505494270566103
+kontrola braków (regresja),wszystkie dane,2,roboczy_1,587,6,3.0,0.7633294852060887
+kontrola braków (regresja),tylko okno,2,roboczy_1,39,6,2.0,0.8559624593808791
+regresja na rangach (18 badań),wszystkie dane,2,roboczy_1,587,6,0.0,0.4973063109286814
+regresja na rangach (18 badań),tylko okno,2,roboczy_1,39,6,1.0,0.7147041217718488
+regresja na rangach (36 badań),wszystkie dane,2,roboczy_1,587,6,1.0,0.6152727894646827
+regresja na rangach (36 badań),tylko okno,2,roboczy_1,39,6,1.0,0.7606678638618094
+regresja na rangach (braki + 36 badań),wszystkie dane,2,roboczy_1,587,6,2.0,0.7224431332307166
+regresja na rangach (braki + 36 badań),tylko okno,2,roboczy_1,39,6,2.0,0.878976398152899
+HGB (36 badań),wszystkie dane,2,roboczy_1,587,6,3.0,0.7992346502479905
+HGB (36 badań),tylko okno,2,roboczy_1,39,6,0.0,0.529972635539593
+kontrola braków (regresja),wszystkie dane,3,roboczy_1,587,8,3.0,0.5970930605438687
+kontrola braków (regresja),tylko okno,3,roboczy_1,38,8,3.0,0.7288272832221652
+regresja na rangach (18 badań),wszystkie dane,3,roboczy_1,587,8,0.0,0.4744099538224731
+regresja na rangach (18 badań),tylko okno,3,roboczy_1,38,8,1.0,0.6440642637249872
+regresja na rangach (36 badań),wszystkie dane,3,roboczy_1,587,8,1.0,0.540822216521293
+regresja na rangach (36 badań),tylko okno,3,roboczy_1,38,8,1.0,0.7358260646485377
+regresja na rangach (braki + 36 badań),wszystkie dane,3,roboczy_1,587,8,0.0,0.649547845048743
+regresja na rangach (braki + 36 badań),tylko okno,3,roboczy_1,38,8,2.0,0.8269304771677782
+HGB (36 badań),wszystkie dane,3,roboczy_1,587,8,1.0,0.7215879938429963
+HGB (36 badań),tylko okno,3,roboczy_1,38,8,1.0,0.38246376346844535
+kontrola braków (regresja),wszystkie dane,4,roboczy_1,587,7,2.0,0.6980594444037235
+kontrola braków (regresja),tylko okno,4,roboczy_1,39,7,1.0,0.7922469398226195
+regresja na rangach (18 badań),wszystkie dane,4,roboczy_1,587,7,0.0,0.6494722568350069
+regresja na rangach (18 badań),tylko okno,4,roboczy_1,39,7,0.0,0.6860111412445943
+regresja na rangach (36 badań),wszystkie dane,4,roboczy_1,587,7,1.0,0.5455178479806494
+regresja na rangach (36 badań),tylko okno,4,roboczy_1,39,7,0.0,0.7466283075569888
+regresja na rangach (braki + 36 badań),wszystkie dane,4,roboczy_1,587,7,2.0,0.7005240782819029
+regresja na rangach (braki + 36 badań),tylko okno,4,roboczy_1,39,7,2.0,0.7410210364289378
+HGB (36 badań),wszystkie dane,4,roboczy_1,587,7,1.0,0.7153118815509786
+HGB (36 badań),tylko okno,4,roboczy_1,39,7,0.0,0.2760298321483544
+kontrola braków (regresja),wszystkie dane,0,roboczy_2,588,12,4.0,0.7277799153520585
+kontrola braków (regresja),tylko okno,0,roboczy_2,37,12,4.0,0.6617716215638494
+regresja na rangach (18 badań),wszystkie dane,0,roboczy_2,588,12,1.0,0.5322453080244538
+regresja na rangach (18 badań),tylko okno,0,roboczy_2,37,12,0.0,0.5769633619768287
+regresja na rangach (36 badań),wszystkie dane,0,roboczy_2,588,12,1.0,0.5995468342524902
+regresja na rangach (36 badań),tylko okno,0,roboczy_2,37,12,2.0,0.6953742892565516
+regresja na rangach (braki + 36 badań),wszystkie dane,0,roboczy_2,588,12,3.0,0.6918472916933863
+regresja na rangach (braki + 36 badań),tylko okno,0,roboczy_2,37,12,3.0,0.7513039203112308
+HGB (36 badań),wszystkie dane,0,roboczy_2,588,12,2.0,0.7047689282202556
+HGB (36 badań),tylko okno,0,roboczy_2,37,12,1.0,0.47927621734855286
+kontrola braków (regresja),wszystkie dane,1,roboczy_2,588,10,4.0,0.7434846735924073
+kontrola braków (regresja),tylko okno,1,roboczy_2,34,10,5.0,0.8487559317686291
+regresja na rangach (18 badań),wszystkie dane,1,roboczy_2,588,10,0.0,0.45355906117737593
+regresja na rangach (18 badań),tylko okno,1,roboczy_2,34,10,1.0,0.5846735924073362
+regresja na rangach (36 badań),wszystkie dane,1,roboczy_2,588,10,1.0,0.6263434654354239
+regresja na rangach (36 badań),tylko okno,1,roboczy_2,34,10,2.0,0.6823650121841734
+regresja na rangach (braki + 36 badań),wszystkie dane,1,roboczy_2,588,10,2.0,0.7140951648069771
+regresja na rangach (braki + 36 badań),tylko okno,1,roboczy_2,34,10,6.0,0.7971142747210467
+HGB (36 badań),wszystkie dane,1,roboczy_2,588,10,2.0,0.7766833397460562
+HGB (36 badań),tylko okno,1,roboczy_2,34,10,0.0,0.623598820058997
+kontrola braków (regresja),wszystkie dane,2,roboczy_2,588,8,2.0,0.7388979735795819
+kontrola braków (regresja),tylko okno,2,roboczy_2,41,8,4.0,0.7087581762216236
+regresja na rangach (18 badań),wszystkie dane,2,roboczy_2,588,8,0.0,0.4946133128126202
+regresja na rangach (18 badań),tylko okno,2,roboczy_2,41,8,1.0,0.5572656149801206
+regresja na rangach (36 badań),wszystkie dane,2,roboczy_2,588,8,0.0,0.39574515839425417
+regresja na rangach (36 badań),tylko okno,2,roboczy_2,41,8,1.0,0.652157881236373
+regresja na rangach (braki + 36 badań),wszystkie dane,2,roboczy_2,588,8,1.0,0.5553257663203797
+regresja na rangach (braki + 36 badań),tylko okno,2,roboczy_2,41,8,2.0,0.6930389893548801
+HGB (36 badań),wszystkie dane,2,roboczy_2,588,8,0.0,0.6957163011414648
+HGB (36 badań),tylko okno,2,roboczy_2,41,8,0.0,0.59300852892138
+kontrola braków (regresja),wszystkie dane,3,roboczy_2,588,7,1.0,0.6730793895087854
+kontrola braków (regresja),tylko okno,3,roboczy_2,37,7,1.1875,0.8312079737628024
+regresja na rangach (18 badań),wszystkie dane,3,roboczy_2,588,7,1.0,0.55600139247696
+regresja na rangach (18 badań),tylko okno,3,roboczy_2,37,7,0.0,0.4372011213103941
+regresja na rangach (36 badań),wszystkie dane,3,roboczy_2,588,7,0.0,0.514593524982136
+regresja na rangach (36 badań),tylko okno,3,roboczy_2,37,7,0.0,0.5068616134410671
+regresja na rangach (braki + 36 badań),wszystkie dane,3,roboczy_2,588,7,0.0,0.559739093790652
+regresja na rangach (braki + 36 badań),tylko okno,3,roboczy_2,37,7,0.0,0.6384506861613441
+HGB (36 badań),wszystkie dane,3,roboczy_2,588,7,0.0,0.6077978709760165
+HGB (36 badań),tylko okno,3,roboczy_2,37,7,1.0,0.3580314773081222
+kontrola braków (regresja),wszystkie dane,4,roboczy_2,588,8,2.0,0.7018725150698987
+kontrola braków (regresja),tylko okno,4,roboczy_2,40,8,5.0,0.7757550981146595
+regresja na rangach (18 badań),wszystkie dane,4,roboczy_2,588,8,0.0,0.6152045658586636
+regresja na rangach (18 badań),tylko okno,4,roboczy_2,40,8,0.0,0.5728966269077851
+regresja na rangach (36 badań),wszystkie dane,4,roboczy_2,588,8,1.0,0.5580351417211749
+regresja na rangach (36 badań),tylko okno,4,roboczy_2,40,8,1.0,0.7443087084776197
+regresja na rangach (braki + 36 badań),wszystkie dane,4,roboczy_2,588,8,2.0,0.6048480184686418
+regresja na rangach (braki + 36 badań),tylko okno,4,roboczy_2,40,8,4.0,0.8475054508144159
+HGB (36 badań),wszystkie dane,4,roboczy_2,588,8,1.0,0.6867865845838143
+HGB (36 badań),tylko okno,4,roboczy_2,40,8,0.0,0.7339040656662819
+kontrola braków (regresja),wszystkie dane,0,roboczy_3,587,6,0.0,0.593286294633312
+kontrola braków (regresja),tylko okno,0,roboczy_3,30,6,1.0,0.6703656189865298
+regresja na rangach (18 badań),wszystkie dane,0,roboczy_3,587,6,0.0,0.3694676074406671
+regresja na rangach (18 badań),tylko okno,0,roboczy_3,30,6,1.0,0.673444515715202
+regresja na rangach (36 badań),wszystkie dane,0,roboczy_3,587,6,0.0,0.46745777207611716
+regresja na rangach (36 badań),tylko okno,0,roboczy_3,30,6,0.0,0.735236262561471
+regresja na rangach (braki + 36 badań),wszystkie dane,0,roboczy_3,587,6,0.0,0.6584990378447723
+regresja na rangach (braki + 36 badań),tylko okno,0,roboczy_3,30,6,2.0,0.7133632670515287
+HGB (36 badań),wszystkie dane,0,roboczy_3,587,6,1.0,0.5781270044900577
+HGB (36 badań),tylko okno,0,roboczy_3,30,6,3.0,0.6761599315800727
+kontrola braków (regresja),wszystkie dane,1,roboczy_3,587,10,4.0,0.777010904425914
+kontrola braków (regresja),tylko okno,1,roboczy_3,33,10,3.0,0.8053239255933291
+regresja na rangach (18 badań),wszystkie dane,1,roboczy_3,587,10,0.0,0.44492623476587556
+regresja na rangach (18 badań),tylko okno,1,roboczy_3,33,10,1.0,0.7828736369467607
+regresja na rangach (36 badań),wszystkie dane,1,roboczy_3,587,10,2.0,0.49452212957023733
+regresja na rangach (36 badań),tylko okno,1,roboczy_3,33,10,0.0,0.8208338678640155
+regresja na rangach (braki + 36 badań),wszystkie dane,1,roboczy_3,587,10,4.0,0.6523797305965362
+regresja na rangach (braki + 36 badań),tylko okno,1,roboczy_3,33,10,5.0,0.8528672225785761
+HGB (36 badań),wszystkie dane,1,roboczy_3,587,10,1.0,0.6785760102629891
+HGB (36 badań),tylko okno,1,roboczy_3,33,10,1.0,0.6194483643361129
+kontrola braków (regresja),wszystkie dane,2,roboczy_3,587,8,2.0,0.7380131494547787
+kontrola braków (regresja),tylko okno,2,roboczy_3,40,8,2.0,0.7010503527902502
+regresja na rangach (18 badań),wszystkie dane,2,roboczy_3,587,8,1.0,0.6205740859525336
+regresja na rangach (18 badań),tylko okno,2,roboczy_3,40,8,0.0,0.6545862732520846
+regresja na rangach (36 badań),wszystkie dane,2,roboczy_3,587,8,1.0,0.5409076330981398
+regresja na rangach (36 badań),tylko okno,2,roboczy_3,40,8,1.0,0.66704618345093
+regresja na rangach (braki + 36 badań),wszystkie dane,2,roboczy_3,587,8,2.0,0.622001282873637
+regresja na rangach (braki + 36 badań),tylko okno,2,roboczy_3,40,8,3.0,0.7202854393842206
+HGB (36 badań),wszystkie dane,2,roboczy_3,587,8,2.0,0.6247594611930725
+HGB (36 badań),tylko okno,2,roboczy_3,40,8,0.0,0.5367062219371392
+kontrola braków (regresja),wszystkie dane,3,roboczy_3,587,10,1.0,0.5935856318152661
+kontrola braków (regresja),tylko okno,3,roboczy_3,39,10,2.0,0.6901475304682488
+regresja na rangach (18 badań),wszystkie dane,3,roboczy_3,587,10,0.0,0.39373957665169984
+regresja na rangach (18 badań),tylko okno,3,roboczy_3,39,10,2.0,0.7215779345734445
+regresja na rangach (36 badań),wszystkie dane,3,roboczy_3,587,10,0.0,0.37358563181526616
+regresja na rangach (36 badań),tylko okno,3,roboczy_3,39,10,1.0,0.7090699166132136
+regresja na rangach (braki + 36 badań),wszystkie dane,3,roboczy_3,587,10,1.0,0.5579217447081463
+regresja na rangach (braki + 36 badań),tylko okno,3,roboczy_3,39,10,4.0,0.7283515073765234
+HGB (36 badań),wszystkie dane,3,roboczy_3,587,10,1.0,0.5981654906991661
+HGB (36 badań),tylko okno,3,roboczy_3,39,10,0.0,0.48552918537524054
+kontrola braków (regresja),wszystkie dane,4,roboczy_3,587,8,2.0,0.7634300833867864
+kontrola braków (regresja),tylko okno,4,roboczy_3,39,8,2.28125,0.794291212315587
+regresja na rangach (18 badań),wszystkie dane,4,roboczy_3,587,8,1.0,0.4205259781911482
+regresja na rangach (18 badań),tylko okno,4,roboczy_3,39,8,1.0,0.8223380372033354
+regresja na rangach (36 badań),wszystkie dane,4,roboczy_3,587,8,1.0,0.48827774214239894
+regresja na rangach (36 badań),tylko okno,4,roboczy_3,39,8,2.0,0.8362892880051315
+regresja na rangach (braki + 36 badań),wszystkie dane,4,roboczy_3,587,8,1.0,0.6480756895445798
+regresja na rangach (braki + 36 badań),tylko okno,4,roboczy_3,39,8,3.0,0.8781270044900578
+HGB (36 badań),wszystkie dane,4,roboczy_3,587,8,2.0,0.528976908274535
+HGB (36 badań),tylko okno,4,roboczy_3,39,8,0.0,0.36233162283515075
